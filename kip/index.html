@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<base href="/kip/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KİP Videoları · Moodzy</title>
+<meta name="claude:search" content="Moodzy AI Stüdyo'nun Gürmen Group ve KİP için hazırladığı tanıtım sayfası. Ürün fotoğraflarından üretilen bir ürün videosu, oynarken videodaki ürünleri yanda gösteren bir ürün listesiyle birlikte izlenir; ayrıca bir kampanya videosu, hizmetler, pilot planı ve iletişim bilgileri yer alır. Lacivert ve krem renkli, serif başlıklı bir sunum sayfası; e-postayla gönderilen mini web sitesi gibi.">
+<link rel="icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a client follow-up from a studio, calm and confident, Siz-formal Turkish
+   IDEA the Moodzy pitch deck turned into a screening room: the films play, the garments sit beside them like a wardrobe rail
+   PICTURE the 9:16 product film in a phone frame, with the four garments lighting up as each one appears on screen
+   COLOUR Moodzy's own: deep navy #1c1e3f, cream #f4efe6, tailor brown #6e4b2f, Moodzy blue #4a5cff for the mark only
+   TYPE DM Serif Display for titles (as in the deck) + Inter for text
+   LAYOUT laptop: film left, rail + photo gallery right; phone: title, film, rail as a swipe row, gallery */
+:root{color-scheme:light;--navy:#1c1e3f;--navy2:#26295a;--cream:#f4efe6;--paper:#fffdf9;--brown:#6e4b2f;--tan:#b08a62;--ink:#1b1b24;--mute:#5d5a66;--line:#e2d9ca;--blue:#4a5cff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,56px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.dark{background:var(--navy);color:#f1eee8}
+.dark .lead,.dark .mute{color:#c4c3d6}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.mute{color:var(--mute);font-size:14px}
+.tag{display:inline-block;background:var(--brown);color:#fff;font-size:13px;font-weight:500;padding:4px 10px;border-radius:4px}
+/* top bar */
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);background:var(--navy);color:#fff;border-bottom:1px solid #2f3268}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mk{width:40px;height:40px;flex:none;display:block}
+.logo b{font-size:21px;font-weight:700;letter-spacing:-.01em}.logo small{display:block;font-size:12px;color:#b9b9d6;margin-top:-3px}
+.for{font-size:14px;color:#c4c3d6}
+/* hero */
+.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+.hero h1{margin:14px 0 16px}
+.jump{display:flex;flex-direction:column;gap:10px}
+.jump a{display:flex;gap:14px;align-items:center;text-decoration:none;background:var(--navy2);border:1px solid #393d7a;border-radius:12px;padding:12px 14px;min-height:44px;transition:background .2s}
+.jump a:hover,.jump a:focus-visible{background:#30346d}
+.jump img{width:52px;height:72px;object-fit:cover;border-radius:6px;flex:none}
+.jump b{display:block;font-weight:600}.jump span{font-size:14px;color:#c4c3d6}
+/* film section */
+.film{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.phone{position:relative;border-radius:28px;background:#0d0e1d;padding:8px;box-shadow:0 18px 40px -22px rgba(28,30,63,.6)}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:21px;background:#000}
+.ctl{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:8px;align-items:center}
+.ctl button{flex:none}
+.bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.btn{appearance:none;border:0;cursor:pointer;min-width:44px;height:44px;border-radius:22px;padding:0 14px;background:rgba(20,20,35,.72);color:#fff;font:500 14px Inter,sans-serif;backdrop-filter:blur(6px)}
+.btn:focus-visible,.prod:focus-visible,.gbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prod{appearance:none;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;position:relative;overflow:hidden;transition:border-color .25s,background .25s,transform .25s}
+.prod img{width:64px;height:84px;object-fit:cover;border-radius:8px;background:#eef0f3}
+.prod small{display:block;font-size:13px;color:var(--brown);font-weight:600}
+.prod b{display:block;font-weight:600;line-height:1.3}
+.prod em{font-style:normal;font-size:13px;color:var(--mute)}
+.prod .pg{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--brown)}
+.prod.on{border-color:var(--brown);background:#fff;transform:translateY(-2px)}
+.prod.sel{box-shadow:inset 0 0 0 1px var(--brown)}
+.now{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0 0 12px;min-height:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:#c33;flex:none;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.gal{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ghead{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.gbtns{display:flex;gap:8px}
+.gbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px;color:var(--navy)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.strip img{flex:none;width:clamp(130px,16vw,170px);aspect-ratio:3/4;object-fit:cover;border-radius:10px;scroll-snap-align:start;background:#eef0f3}
+.note{margin-top:14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+/* campaign */
+.camp{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:clamp(24px,4vw,56px);align-items:center}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid #393d7a;background:var(--navy2);cursor:pointer;transition:background .25s,border-color .25s}
+.steps li.on{background:#5a1c22;border-color:#c0393f}
+.steps time{font-variant-numeric:tabular-nums;color:#c4c3d6;font-size:14px;white-space:nowrap}
+.camp .phone{background:#050509}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mute);font-size:15px}
+.card .use{display:block;margin-top:10px;font-size:13px;color:var(--brown);font-weight:600}
+.card.ex{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card.ex p{color:#c4c3d6}.card.ex .use{color:#e3c7a6}
+/* pilot */
+.pilot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;border-top:3px solid var(--brown)}
+.pilot div{padding:16px 16px 4px 0}
+.pilot small{display:block;color:var(--brown);font-weight:600;font-size:13px;white-space:nowrap}
+.pilot b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px;margin:2px 0 4px}
+.pilot p{font-size:15px;color:var(--mute)}
+.pilot .hit small,.pilot .hit b{color:var(--navy)}
+.pilot .hit{box-shadow:inset 0 3px 0 var(--navy);margin-top:-3px;padding-top:19px}
+.five{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.fig5{background:var(--navy);color:#fff;border-radius:18px;padding:18px 30px 22px;display:flex;flex-direction:column;align-items:center;line-height:1}
+.fig5 strong{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(88px,11vw,132px)}
+.fig5 span{font-size:20px;font-weight:600;color:#e3c7a6;margin-top:4px}
+@media(max-width:600px){.five{grid-template-columns:minmax(0,1fr)}.fig5{flex-direction:row;align-items:baseline;gap:10px;justify-self:start;padding:12px 22px}.fig5 strong{font-size:72px}}
+/* contact */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.team div{background:var(--navy2);border:1px solid #393d7a;border-radius:14px;padding:18px}
+.team b{display:block;font-size:17px}.team span{display:block;color:#c4c3d6;font-size:14px;margin:2px 0 8px}
+.team a{font-size:14px;overflow-wrap:anywhere}
+.mail{display:inline-flex;align-items:center;margin-top:26px;background:#fff;color:var(--navy);font-weight:600;padding:12px 20px;border-radius:10px;text-decoration:none;min-height:44px}
+footer{padding:20px max(5vw,16px);background:#14152e;color:#9d9cb8;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:860px){
+.hero .wrap,.camp{grid-template-columns:minmax(0,1fr)}
+.film{grid-template-columns:minmax(0,1fr)}
+.phone{max-width:340px;margin:0 auto;width:100%}
+.camp .phone{order:-1}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.prod{flex:none;width:min(78%,280px);scroll-snap-align:start}
+.svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pilot .hit{box-shadow:none;margin-top:0;padding-top:16px}
+.team{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}.jump{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#basla"><svg class="mk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#5474ff"/><path d="M218 742 L378 358 L505 645 L728 282 L730 502" fill="none" stroke="#fff" stroke-width="118" stroke-linecap="round" stroke-linejoin="round"/><circle cx="728" cy="665" r="62" fill="#fff"/></svg><span><b>moodzy</b><small>AI Stüdyo</small></span></a>
+  <span class="for">Gürmen Group · KİP için hazırlandı · 8 Aralık 2026</span>
+</header>
+
+<section class="band dark hero" id="basla">
+  <div class="wrap">
+    <div>
+      <span class="tag">Sunumun devamı</span>
+      <h1>KİP için ürettiğimiz iki video.</h1>
+      <p class="lead">Sunumda anlattıklarımızın somut hali: ürün fotoğraflarınızdan üretilmiş bir ürün tanıtım filmi ve bir kampanya videosu. Videoları izlerken içinde geçen ürünleri hemen yanında görebilirsiniz.</p>
+    </div>
+    <nav class="jump" aria-label="Videolar">
+      <a href="#urun-videosu"><img src="media/kip-urun.jpg" alt=""><span><b>Ürün tanıtım videosu</b><span>4 ürün · İstanbul sokaklarında · 16 sn</span></span></a>
+      <a href="#kampanya-videosu"><img src="media/kip-kampanya.jpg" alt=""><span><b>Kampanya videosu</b><span>“1 Alana 1 Hediye” · 16 sn</span></span></a>
+    </nav>
+  </div>
+</section>
+
+<section class="band" id="urun-videosu">
+  <div class="wrap">
+    <h2>Ürün tanıtım videosu</h2>
+    <p class="lead" style="margin-top:10px">Karaköy’den İstiklal’e dört ürün, dört semt. Video oynarken o an ekrandaki ürün sağda işaretlenir; bir ürüne tıklarsanız video o sahneye gider.</p>
+    <div class="film">
+      <div class="phone">
+        <video id="v1" src="media/kip-urun.mp4" poster="media/kip-urun.jpg" muted autoplay loop playsinline preload="metadata"></video>
+        <div class="ctl"><button class="btn" id="p1" aria-label="Duraklat">❚❚</button><span class="bar"><i id="b1"></i></span><button class="btn" id="s1">Sesi aç</button></div>
+      </div>
+      <div>
+        <p class="now" id="now"><span class="dot"></span><span id="nowt">Şu an videoda: Haki Kapüşonlu Dokuma Kaban</span></p>
+        <div class="rail" id="rail"></div>
+        <div class="gal">
+          <div class="ghead">
+            <div><h3 id="gt">Haki Kapüşonlu Dokuma Kaban</h3><span class="mute">Videoyu ürettiğimiz ürün fotoğrafları</span></div>
+            <div class="gbtns"><button class="gbtn" id="gp" aria-label="Önceki fotoğraf">‹</button><button class="gbtn" id="gn" aria-label="Sonraki fotoğraf">›</button></div>
+          </div>
+          <div class="strip" id="strip" tabindex="0" aria-label="Ürün fotoğrafları"></div>
+          <p class="note">Bu video, dört ürünün toplam 24 katalog fotoğrafından yapay zekâ ile üretildi. Çekim ekibi, mekân ve model organizasyonu gerekmedi; ürünün rengi, dokusu ve kalıbı fotoğraflara sadık tutuldu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="kampanya-videosu">
+  <div class="wrap camp">
+    <div>
+      <span class="tag" style="background:#8f2228">Kampanya</span>
+      <h2 style="margin-top:14px">“1 Alana 1 Hediye” kampanya videosu</h2>
+      <p class="lead" style="margin-top:10px">18 Kasım – 31 Aralık kampanyasını 16 saniyede anlatan, Reels ve Story formatında dikey bir video. Kampanyanın nasıl işlediğini site ekranı üzerinden adım adım gösteriyor.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="phone">
+      <video id="v2" src="media/kip-kampanya.mp4" poster="media/kip-kampanya.jpg" muted autoplay loop playsinline preload="metadata"></video>
+      <div class="ctl"><button class="btn" id="p2" aria-label="Duraklat">❚❚</button><span class="bar"><i id="b2"></i></span><button class="btn" id="s2">Sesi aç</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hizmetler">
+  <div class="wrap">
+    <h2>Bu iki video, yapabileceklerimizin iki örneği.</h2>
+    <p class="lead" style="margin-top:10px">Aynı yöntemle her sezon, her ürün ve her kampanya için içerik üretebiliriz. Size sunduğumuz altı iş:</p>
+    <div class="svc">
+      <div class="card ex"><h3>Yapay zekâ ürün videosu</h3><p>Ürün fotoğrafından senaryolu, seslendirilmiş video.</p><span class="use">Bu sayfadaki ilk video · Site, Reels, mağaza ekranı</span></div>
+      <div class="card"><h3>Lookbook ve sosyal görseller</h3><p>Sezon, kampanya ve özel gün görselleri.</p><span class="use">Post, story, katalog</span></div>
+      <div class="card"><h3>Marka hikâyesi filmi</h3><p>Ustalığınızı ve koleksiyonu anlatan kısa film.</p><span class="use">TikTok, Reels, Shorts</span></div>
+      <div class="card ex"><h3>Sosyal medya ve Meta reklam</h3><p>İçerik takvimi, metin, reklam kurgusu ve rapor.</p><span class="use">Bu sayfadaki kampanya videosu · Takvim, A/B testi, analiz</span></div>
+      <div class="card"><h3>Çok dilli pazar uyarlaması</h3><p>Aynı film, farklı dil ve pazara göre.</p><span class="use">Seslendirme, altyazı</span></div>
+      <div class="card"><h3>Yapay zekâ entegrasyonu</h3><p>Süreç otomasyonu, veri paneli, markaya özel araçlar.</p><span class="use">Proje bazlı, ekibinizle</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pilot" style="padding-top:0">
+  <div class="wrap">
+    <div class="five">
+      <div class="fig5"><strong>5</strong><span>gün</span></div>
+      <div>
+        <h2>Ürünleri seçtiğimiz günden en geç 5 gün sonra videolarınız yayında.</h2>
+        <p class="lead" style="margin-top:12px">Çekim, stüdyo, model ya da mekân organizasyonu beklemeden; elinizdeki ürün fotoğraflarıyla başlıyoruz. Pilot için tek marka ve 5–10 ürün yeterli.</p>
+      </div>
+    </div>
+    <div class="pilot">
+      <div><small>1. gün</small><b>Seçim</b><p>Ürünler, hedef ve onay kişisi</p></div>
+      <div><small>2–4. gün</small><b>Üretim</b><p>Videolar, görseller ve ürün kontrolü</p></div>
+      <div class="hit"><small>En geç 5. gün</small><b>Teslim</b><p>Videolar onayınızla yayına hazır</p></div>
+      <div><small>Sonrasında</small><b>Yayın ve karar</b><p>Reklam testi, sonuç raporu ve devam kararı</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="iletisim">
+  <div class="wrap">
+    <h2>Kurucularla doğrudan çalışırsınız.</h2>
+    <p class="lead" style="margin-top:10px">Videolarla ilgili görüşlerinizi ya da denemek istediğiniz ürünleri bize yazmanız yeterli.</p>
+    <div class="team">
+      <div><b>Enes Çakır</b><span>Kurucu Ortak · Stratejik Planlama</span><a href="mailto:enes@moodzyapp.com">enes@moodzyapp.com</a></div>
+      <div><b>Yiğithan Kartal Millî</b><span>Kurucu Ortak · Teknoloji</span><a href="mailto:yigithan@moodzyapp.com">yigithan@moodzyapp.com</a></div>
+      <div><b>Furkan Demir</b><span>Kurucu Ortak · Ürün ve Büyüme</span><a href="mailto:furkan@moodzyapp.com">furkan@moodzyapp.com</a></div>
+    </div>
+    <a class="mail" href="mailto:info@moodzyapp.com">info@moodzyapp.com</a>
+  </div>
+</section>
+
+<footer><span>Moodzy AI Stüdyo · Gürmen Group için hazırlanmıştır.</span><span>Videolardaki ürünler ve KİP markası Gürmen Group’a aittir.</span></footer>
+
+<script>
+{
+const P=[
+ {k:'1_haki_kapusonlu_kaban',d:'Karaköy',n:'Haki Kapüşonlu Dokuma Kaban',t:0,e:3},
+ {k:'2_antrasit_bato_yaka_kazak',d:'Kadıköy',n:'Antrasit Bato Yaka Kazak',t:3,e:5},
+ {k:'3_acik_gri_yarim_balikci_kazak',d:'Galata',n:'Açık Gri Yarım Balıkçı Yaka Kazak',t:5,e:7},
+ {k:'4_findik_dik_yaka_sweatshirt',d:'İstiklal',n:'Fındık Dik Yaka Sweatshirt',t:7,e:12.5}
+];
+const S=[
+ {t:0,e:4,n:'Seçili ürünlerde 1 alana 1 hediye'},
+ {t:4,e:6,n:'Ürünü sepete ekle'},
+ {t:6,e:8,n:'İkincisi sepette hediye'},
+ {t:8,e:12,n:'KİP alışveriş çantası, 1+1'},
+ {t:12,e:16.1,n:'18 Kasım – 31 Aralık · kip.com.tr'}
+];
+const $=id=>document.getElementById(id);
+const fmt=s=>'0:'+String(Math.floor(s)).padStart(2,'0');
+const v1=$('v1'),v2=$('v2'),rail=$('rail'),strip=$('strip'),steps=$('steps');
+rail.innerHTML=P.map((p,i)=>`<button class="prod${i?'':' sel'}" data-i="${i}" aria-label="${p.n}, videoda ${fmt(p.t)}"><img src="img/${p.k}_1.jpg" alt=""><span><small>${p.d}</small><b>${p.n}</b><em>Videoda ${fmt(p.t)}</em></span><i class="pg"></i></button>`).join('');
+steps.innerHTML=S.map((s,i)=>`<li data-i="${i}" tabindex="0"><time>${fmt(s.t)}</time><span>${s.n}</span></li>`).join('');
+const cards=[...rail.children],lis=[...steps.children];
+const gal=i=>{
+  const p=P[i];
+  $('gt').textContent=p.n;
+  strip.innerHTML=[1,2,3,4,5,6].map(n=>`<img src="img/${p.k}_${n}.jpg" alt="${p.n}, fotoğraf ${n}" loading="lazy">`).join('');
+  strip.scrollTo({left:0});
+  cards.forEach((c,j)=>c.classList.toggle('sel',j===i));
+};
+gal(0);
+let last=-2;
+const tick1=()=>{
+  const t=v1.currentTime,d=v1.duration||16.5;
+  $('b1').style.width=(t/d*100)+'%';
+  const a=P.findIndex(p=>t>=p.t&&t<p.e);
+  cards.forEach((c,j)=>{const on=j===a;c.classList.toggle('on',on);c.querySelector('.pg').style.width=on?((t-P[j].t)/(P[j].e-P[j].t)*100)+'%':'0'});
+  if(a!==last){
+    last=a;
+    $('nowt').textContent=a<0?'Kapanış: KİP · kip.com.tr':'Şu an videoda: '+P[a].n;
+    if(a>=0&&matchMedia('(max-width:860px)').matches&&!v1.paused){const r=rail.getBoundingClientRect(),c=cards[a].getBoundingClientRect();rail.scrollTo({left:rail.scrollLeft+c.left-r.left,behavior:'smooth'})}
+  }
+};
+const tick2=()=>{
+  const t=v2.currentTime,d=v2.duration||16;
+  $('b2').style.width=(t/d*100)+'%';
+  lis.forEach((l,j)=>l.classList.toggle('on',t>=S[j].t&&t<S[j].e));
+};
+const loop=()=>{tick1();tick2();requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+rail.addEventListener('click',e=>{
+  const b=e.target.closest('.prod');if(!b)return;
+  const i=+b.dataset.i;v1.currentTime=P[i].t+.05;v1.play().catch(()=>{});gal(i);
+});
+const seek2=e=>{const l=e.target.closest('li');if(!l)return;v2.currentTime=S[+l.dataset.i].t+.05;v2.play().catch(()=>{})};
+steps.addEventListener('click',seek2);
+steps.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();seek2(e)}});
+const wire=(v,p,s)=>{
+  $(p).addEventListener('click',()=>{if(v.paused){v.play().catch(()=>{})}else v.pause()});
+  v.addEventListener('play',()=>{$(p).textContent='❚❚';$(p).setAttribute('aria-label','Duraklat')});
+  v.addEventListener('pause',()=>{$(p).textContent='▶';$(p).setAttribute('aria-label','Oynat')});
+  $(s).addEventListener('click',()=>{
+    const on=v.muted;
+    [v1,v2].forEach(x=>{x.muted=true});['s1','s2'].forEach(x=>$(x).textContent='Sesi aç');
+    if(on){v.muted=false;v.play().catch(()=>{});$(s).textContent='Sesi kapat'}
+  });
+};
+wire(v1,'p1','s1');wire(v2,'p2','s2');
+const step=dir=>{const w=strip.querySelector('img')?.getBoundingClientRect().width||160;strip.scrollBy({left:dir*(w+10),behavior:'smooth'})};
+$('gp').addEventListener('click',()=>step(-1));$('gn').addEventListener('click',()=>step(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){v1.pause();v2.pause()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',a.getAttribute('href'))}});
+}
+</script>
+</body>
+</html>
