@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Girişimci Simülatör Kullanıcı Sözleşmesi | Moodzy</title>
+  <link href="assets/logo.png" rel="icon" type="image/png" />
+  <link href="assets/logo.png" rel="apple-touch-icon" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { background: "#0e0e12", primary: "#ba9eff" },
+          fontFamily: { headline: ["Space Grotesk", "sans-serif"], body: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: "Inter", sans-serif; background: #0e0e12; color: #f9f5fc; }
+    .glass-panel { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(22px); }
+    .doc { font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.8); overflow-wrap: anywhere; }
+    .doc h1 { font-family: "Space Grotesk", sans-serif; font-size: 1.75rem; font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 0.5rem; }
+    .doc h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin: 2rem 0 0.75rem; }
+    .doc h3 { font-weight: 600; color: #fff; margin: 1.25rem 0 0.5rem; }
+    .doc p { margin: 0 0 0.85rem; }
+    .doc ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 0.85rem; }
+    .doc li { margin-bottom: 0.4rem; }
+    .doc a { color: #ba9eff; text-decoration: underline; }
+    .doc .meta { color: rgba(255,255,255,0.55); margin-bottom: 1.5rem; }
+    .doc .note { background: rgba(186,158,255,0.1); border: 1px solid rgba(186,158,255,0.3); border-radius: 1rem; padding: 0.9rem 1rem; }
+    .doc .tbl { overflow-x: auto; margin: 0 0 1rem; }
+    .doc table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.8rem; }
+    .doc th, .doc td { border: 1px solid rgba(255,255,255,0.12); padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; }
+    .doc th { background: rgba(255,255,255,0.07); color: #fff; }
+    footer a { color: rgba(255,255,255,0.7); } footer a:hover { color: #fff; }
+  </style>
+</head>
+<body class="bg-background text-text selection:bg-primary selection:text-black">
+  <header class="border-b border-white/10 bg-[#0e0e12]/70 px-4 py-4 backdrop-blur-2xl sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-7xl items-center justify-between">
+      <a class="flex items-center gap-2 font-headline text-2xl font-bold tracking-tight" href="index.html">
+        <img alt="Moodzy logo" class="h-8 w-8" src="assets/logo.png" />
+        Moodzy
+      </a>
+      <a class="text-sm font-medium text-white/70 transition hover:text-white" href="index.html">Geri Dön</a>
+    </div>
+  </header>
+  <main class="px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+    <article class="doc mx-auto max-w-3xl glass-panel rounded-[2rem] p-6 sm:p-12">
+      <h1>Girişimci Simülatör Kullanıcı Sözleşmesi</h1>
+      <p class="meta">Son güncelleme tarihi: 13.12.2026</p>
+<h2>MADDE 1 – TARAFLAR</h2>
+<p>İşbu Girişimci Simülatör Kullanıcı Sözleşmesi ("Sözleşme"), Girişimci Simülatör mobil oyununu geliştiren ve yayınlayan, Çıkınlar Mahallesi Sıla Sokak Seyfettin Demir Sitesi No:23 İç Kapı No:3 Bolu/Merkez adresinde mukim MOODZY YAZILIM SANAYİ VE TİCARET ANONİM ŞİRKETİ ("Moodzy" veya "Şirket") ile Oyun'u cihazına indirip kullanan kişi ("Kullanıcı") arasında, Kullanıcı'nın Sözleşme'yi elektronik ortamda onaylaması veya Oyun'u kullanmaya başlamasıyla kurulmuş ve yürürlüğe girmiştir.</p>
+<p>Şirket ve Kullanıcı birlikte "Taraflar", ayrı ayrı "Taraf" olarak anılacaktır.</p>
+<p>İletişim: Şirket'e her türlü soru, öneri, şikâyet ve talep için <a href="mailto:destek@moodzyapp.com">destek@moodzyapp.com</a> adresinden ulaşılabilir ("Destek").</p>
+<h2>MADDE 2 – TANIMLAR</h2>
+<p>İşbu Sözleşme'de geçen aşağıdaki ifadeler, karşılarında yazılı anlamları taşır:</p>
+<ul>
+<li>Oyun: Apple App Store ve/veya Google Play Store üzerinden dağıtılan "Girişimci Simülatör" adlı mobil oyunu, güncellemelerini ve Oyun içindeki tüm içerik ve özellikleri,</li>
+</ul>
+<ul>
+<li>Uygulama Mağazası: Oyun'un indirildiği Apple App Store, Google Play Store veya benzeri dijital dağıtım platformlarını,</li>
+</ul>
+<ul>
+<li>Şirket/Oyuncu Adı: Kullanıcı'nın Oyun içinde kurduğu şirket için veya kendisi için kendi belirlediği ve yalnızca Kullanıcı'nın cihazında tutulan adı,</li>
+</ul>
+<ul>
+<li>Jeton (Sanal Para): Oyun içinde kazanılan veya satın alınan, "jeton" adıyla anılan oyun içi birimi,</li>
+</ul>
+<ul>
+<li>Sanal Ürün: Jeton ile veya gerçek para ile satın alınabilen ya da oynanış yoluyla kazanılan işletme, çalışan, yükseltme, kozmetik öğe, reklamsız kullanım ("Reklamsız") ve benzeri her türlü oyun içi öğe ve avantajı,</li>
+</ul>
+<ul>
+<li>Oyun İçi Satın Alma: Jeton veya Sanal Ürün edinmek için Uygulama Mağazası'nın ödeme sistemi üzerinden gerçek para ile yapılan satın alımları,</li>
+</ul>
+<ul>
+<li>Oyun İlerlemesi: Kullanıcı'nın Oyun içindeki seviyesi, işletmeleri, Jeton ve Sanal Ürün bakiyesi, başarımları ve benzeri tüm oyun verilerini ifade eder.</li>
+</ul>
+<h2>MADDE 3 – SÖZLEŞMENİN KONUSU</h2>
+<p>İşbu Sözleşme'nin konusu, Oyun'un Kullanıcı tarafından kullanılmasına ilişkin şartların, Oyun İçi Satın Almalar ve reklamlara ilişkin esasların ve Taraflar'ın karşılıklı hak ve yükümlülüklerinin belirlenmesidir.</p>
+<p>Kullanıcı, işbu Sözleşme'yi kabul etmekle, Oyun içinde Şirket tarafından yayınlanan kullanım kurallarını, duyuruları ve Ek'teki Gizlilik Bildirimi'ni de kabul etmiş olur.</p>
+<h2>MADDE 4 – OYUNUN NİTELİĞİ – SİMÜLASYON UYARISI</h2>
+<ul>
+<li>Girişimci Simülatör, girişimcilik ve işletme yönetimini eğlence amacıyla canlandıran kurgusal bir simülasyon oyunudur. Oyun'daki şirketler, piyasalar, yatırımlar, fiyatlar, kazançlar, olaylar ve karakterler tamamen hayal ürünüdür; gerçek kişi, kurum veya markalarla herhangi bir benzerlik tesadüfidir.</li>
+</ul>
+<ul>
+<li>Oyun'da yer alan hiçbir içerik; yatırım, finans, vergi, hukuk veya iş kurma konularında tavsiye, danışmanlık ya da yönlendirme niteliği taşımaz. Kullanıcı'nın Oyun'da edindiği bilgi veya stratejileri gerçek hayatta uygulamasından doğabilecek sonuçlardan Şirket sorumlu değildir.</li>
+</ul>
+<ul>
+<li>Oyun'da kazanılan hiçbir başarı, Jeton veya Sanal Ürün gerçek dünyada bir kazanç, değer veya hak doğurmaz.</li>
+</ul>
+<h2>MADDE 5 – KULLANIM ŞARTLARI VE YAŞ SINIRI</h2>
+<ul>
+<li>Oyun 13 yaş ve üzeri kullanıcılara yöneliktir; 13 yaşından küçük çocuklara yönelik değildir. 18 yaşından küçük Kullanıcılar Oyun'u ve özellikle Oyun İçi Satın Alma özelliğini ebeveyninin veya yasal temsilcisinin bilgisi ve izniyle kullanmalıdır. Ebeveynler, Uygulama Mağazası'nın aile paylaşımı, satın alma onayı ve ebeveyn denetimi özelliklerini kullanarak satın almaları sınırlayabilir.</li>
+</ul>
+<ul>
+<li>Reşit olmayan bir Kullanıcı tarafından ebeveyn veya yasal temsilcinin izni olmadan yapılan satın alımlara ilişkin iade talepleri, Madde 9'da belirtildiği üzere ilgili Uygulama Mağazası'nın politikalarına tabidir.</li>
+</ul>
+<ul>
+<li>Kullanıcı, işbu Sözleşme'yi kabul etmekte serbesttir. Sözleşme'yi kabul etmeyen kişi Oyun'u kullanmamalı ve cihazından kaldırmalıdır.</li>
+</ul>
+<h2>MADDE 6 – ŞİRKET/OYUNCU ADI VE OYUN İLERLEMESİ</h2>
+<ul>
+<li>Oyun'u oynamak için hesap oluşturma, kayıt, e-posta, telefon numarası veya şifre gerekmez; Kullanıcı yalnızca Oyun içinde kendi şirketine bir ad verebilir. Bu ad ve Oyun İlerlemesi yalnızca Kullanıcı'nın cihazında tutulur; Şirket'e veya herhangi bir sunucuya gönderilmez.</li>
+</ul>
+<ul>
+<li>Kullanıcı, Şirket/Oyuncu Adı olarak gerçek adını, soyadını, telefon numarasını veya kendisini ya da başkasını tanıtan başka bir bilgiyi kullanmamalıdır. Şirket/Oyuncu Adı; küfür, hakaret, nefret söylemi, cinsel, ırkçı, siyasi veya yasa dışı içerik barındırmamalı, başka bir kişiyi, markayı ya da Şirket'i taklit etmemelidir.</li>
+</ul>
+<ul>
+<li>Oyun İlerlemesi (Kullanıcı'nın yazdığı şirket adı, ilerleme ve Jeton bakiyesi dâhil) yalnızca Kullanıcı'nın cihazında ve Oyun'un cihaz üzerindeki yerel yedeğinde saklanır. Oyun'un silinmesi, cihazın değiştirilmesi, sıfırlanması, kaybolması veya uygulama verilerinin temizlenmesi hâlinde Oyun İlerlemesi geri getirilemeyecek şekilde kaybolabilir. Şirket, bu şekilde kaybolan Oyun İlerlemesi'ni geri yükleme yükümlülüğü taşımaz; ancak satın alınmış kalıcı Sanal Ürünler (Reklamsız), Oyun'daki "Satın alımları geri yükle" özelliği ve Uygulama Mağazası desteği ölçüsünde geri yüklenebilir.</li>
+</ul>
+<h2>MADDE 7 – KULLANICININ YÜKÜMLÜLÜKLERİ</h2>
+<p>Kullanıcı, Oyun'u kullanırken aşağıdaki kurallara uyacağını kabul ve taahhüt eder:</p>
+<ul>
+<li>Oyun'u yürürlükteki mevzuata, genel ahlaka ve işbu Sözleşme'ye uygun şekilde, yalnızca kişisel ve ticari olmayan amaçlarla kullanmak,</li>
+</ul>
+<ul>
+<li>Hile, bot, makro, otomatik tıklayıcı, hız değiştirici, oyun verisini veya cihaz saatini manipüle eden araçlar ve benzeri yetkisiz yazılımlar kullanmamak; Oyun'daki hata (bug) ve açıklardan haksız fayda sağlamamak, bunları fark ettiğinde Destek'e bildirmek,</li>
+</ul>
+<ul>
+<li>Oyun'u veya kodunu kopyalamamak, değiştirmemek, kaynak koduna dönüştürmeye (tersine mühendislik) çalışmamak, değiştirilmiş (modlu/crackli) sürümlerini kullanmamak veya dağıtmamak,</li>
+</ul>
+<ul>
+<li>Oyun'un, Şirket'in veya hizmet sağlayıcıların sistemlerinin işleyişini bozacak, aşırı yük getirecek ya da güvenliğini tehdit edecek eylemlerde bulunmamak,</li>
+</ul>
+<ul>
+<li>Jeton, Sanal Ürün veya Oyun İlerlemesi'ni Oyun dışında gerçek para veya başka bir karşılık ile satmamak, satın almamak, kiralamamak veya takas etmemek,</li>
+</ul>
+<ul>
+<li>Oyun İçi Satın Alma sistemini kötüye kullanmamak; başkasına ait ödeme yöntemini izinsiz kullanmamak, haksız iade veya ters ibraz (chargeback) talebinde bulunmamak.</li>
+</ul>
+<p>Kullanıcı'nın bu kurallara aykırı davranması hâlinde Şirket; ilgili Jeton ve Sanal Ürünleri silme, Oyun İlerlemesi'ni sıfırlama hakkına ve Oyun'un sunduğu hizmetleri kısıtlama hakkına sahiptir. Kullanıcı, kendi kusurlu eylemlerinden doğan zararlardan bizzat sorumludur.</p>
+<h2>MADDE 8 – JETON VE SANAL ÜRÜNLER</h2>
+<ul>
+<li>Jeton, Oyun içinde kazanılan veya satın alınan oyun içi birimdir. Jeton ve Sanal Ürünler gerçek bir parasal değere sahip değildir; mülkiyet hakkı doğurmaz. Kullanıcı'ya bunlar üzerinde yalnızca Oyun içinde, işbu Sözleşme çerçevesinde kullanılmak üzere kişisel, devredilemez ve sınırlı bir kullanım hakkı tanınır.</li>
+</ul>
+<ul>
+<li>Jeton ve Sanal Ürünler hiçbir koşulda gerçek paraya, mala, hizmete veya başka bir oyundaki öğeye çevrilemez, nakde dönüştürülemez ve başka bir kullanıcıya devredilemez.</li>
+</ul>
+<ul>
+<li>Jeton; oynanış yoluyla, Kullanıcı'nın isteğe bağlı olarak izlediği ödüllü reklamlar karşılığında (Madde 10) veya Oyun İçi Satın Alma yoluyla edinilebilir.</li>
+</ul>
+<ul>
+<li>Şirket, oyun dengesini sağlamak amacıyla Jeton ve Sanal Ürünlerin fiyatlarını, özelliklerini, kazanım oranlarını ve kullanım koşullarını güncelleyebilir. Ancak Kullanıcı'nın gerçek para ile satın aldığı kalıcı Sanal Ürünler (Reklamsız), haklı bir sebep olmaksızın Oyun'dan tamamen kaldırılmaz.</li>
+</ul>
+<h2>MADDE 9 – OYUN İÇİ SATIN ALMALAR</h2>
+<ul>
+<li>Oyun ücretsiz olarak indirilebilir; ancak isteğe bağlı Oyun İçi Satın Almalar içerir. Satın alma yapmadan da Oyun oynanabilir.</li>
+</ul>
+<ul>
+<li>Oyun İçi Satın Almalar iki türdür: (i) tüketilebilir (consumable) Jeton paketleri; ve (ii) bir defaya mahsus satın alınan, Oyun'daki geçiş (tam ekran) reklamlarını kaldıran "Reklamsız" ürünü.</li>
+</ul>
+<ul>
+<li>Tüm Oyun İçi Satın Almalar ilgili Uygulama Mağazası'nın ödeme sistemi üzerinden gerçekleştirilir. Ödeme işlemleri Apple veya Google tarafından yürütülür; Şirket Kullanıcı'nın kredi kartı, banka veya ödeme bilgilerini görmez, almaz ve saklamaz. Satın alımların doğrulanması için Şirket adına RevenueCat hizmeti kullanılır (Ek, madde 2). Satın alımlar ayrıca ilgili Uygulama Mağazası'nın kullanım koşullarına tabidir.</li>
+</ul>
+<ul>
+<li>Satın alma bedeli, satın alma ekranında Uygulama Mağazası tarafından Kullanıcı'nın para biriminde ve vergiler dahil olarak gösterilir.</li>
+</ul>
+<ul>
+<li>Jeton paketleri ve Reklamsız, satın alma onaylandığı anda Oyun'a anında tanımlanan ve anında ifa edilen dijital içeriklerdir. Bu nedenle, Mesafeli Sözleşmeler Yönetmeliği'nin ilgili hükmü uyarınca, Kullanıcı satın almayı onaylayarak cayma hakkının bulunmadığını kabul eder. Tüketilebilir Jeton satın alımları, ilgili Uygulama Mağazası'nın iade politikasının öngördüğü haller dışında iade edilmez.</li>
+</ul>
+<ul>
+<li>İade talepleri ilgili Uygulama Mağazası'nın iade politikasına göre doğrudan Apple veya Google'a yapılır; Şirket'in ödeme veya iade işlemi yapma imkânı bulunmamaktadır. Satın alınan ürünün Oyun'a tanımlanmaması gibi teknik sorunlarda Kullanıcı Destek'e başvurabilir; Şirket, satın alım doğrulandığı takdirde ilgili ürünü tanımlamak için makul çabayı gösterir.</li>
+</ul>
+<ul>
+<li>Kullanıcı, Oyun içindeki "Satın alımları geri yükle" seçeneğiyle daha önce satın aldığı "Reklamsız" ürününü yeni veya sıfırlanmış bir cihazda geri yükleyebilir. Tüketilebilir Jeton paketleri geri yüklenmez.</li>
+</ul>
+<ul>
+<li>Kullanıcı'nın tüketici mevzuatından doğan emredici hakları saklıdır.</li>
+</ul>
+<h2>MADDE 10 – REKLAMLAR</h2>
+<ul>
+<li>Oyun, ücretsiz sunulabilmesi için reklamlar içerir. Reklamlar, üçüncü taraf reklam sağlayıcısı Google AdMob aracılığıyla gösterilir.</li>
+</ul>
+<ul>
+<li>Oyun, belirli aralıklarla tam ekran geçiş reklamları (interstitial) gösterebilir.</li>
+</ul>
+<ul>
+<li>Oyun'da Kullanıcı'nın isteğe bağlı olarak izleyip karşılığında Jeton kazandığı "ödüllü video reklamlar" bulunur. Ödüllü reklam izlemek zorunlu değildir; reklam sağlayıcısından kaynaklanan sebeplerle reklam yüklenemezse veya yarıda kesilirse ödül verilmeyebilir.</li>
+</ul>
+<ul>
+<li>"Reklamsız" satın alımı yalnızca geçiş (tam ekran) reklamlarını kaldırır; Kullanıcı'nın isteğe bağlı olarak izlediği ödüllü video reklamlar bu kapsamın dışındadır ve Reklamsız satın alınmış olsa da isteğe bağlı olarak izlenebilir.</li>
+</ul>
+<ul>
+<li>Avrupa Ekonomik Alanı ve Birleşik Krallık'ta Google'ın onay mekanizması (UMP), iOS cihazlarda ise Apple'ın Uygulama İzleme Şeffaflığı (ATT) izni kapsamında Kullanıcı'nın tercihi alınır. Kullanıcı rıza vermezse kişiselleştirilmemiş reklamlar gösterilir.</li>
+</ul>
+<ul>
+<li>Reklamların içeriği reklam verenlere ve reklam sağlayıcılarına aittir. Şirket, reklamlarda tanıtılan ürün ve hizmetlerden, reklamlar aracılığıyla ulaşılan internet sitelerinden ve uygulamalardan sorumlu değildir.</li>
+</ul>
+<h2>MADDE 11 – ŞİRKET'İN HAKLARI VE SORUMLULUĞUN SINIRLARI</h2>
+<ul>
+<li>Şirket, Oyun'u geliştirmek ve iyileştirmek amacıyla Oyun'un içeriğinde, özelliklerinde, oyun dengesinde ve tasarımında değişiklik yapabilir; yeni özellikler ekleyebilir veya mevcut özellikleri kaldırabilir.</li>
+</ul>
+<ul>
+<li>Şirket, Oyun'un kesintisiz ve hatasız çalışması için makul özeni gösterir; ancak Oyun "olduğu gibi" sunulmakta olup kesintisiz, hatasız veya her cihazda çalışacağına dair garanti verilmemektedir. Bakım, güncelleme, hizmet sağlayıcı sorunları, internet altyapısı veya Uygulama Mağazası kaynaklı kesintilerden Şirket sorumlu tutulamaz.</li>
+</ul>
+<ul>
+<li>Kullanıcı'nın Oyun'u veya cihazının işletim sistemini güncellememesi nedeniyle yaşanabilecek uyumsuzluk ve aksaklıklardan Şirket sorumlu değildir.</li>
+</ul>
+<ul>
+<li>Şirket, Oyun'u yayından kaldırma veya geliştirmeyi sonlandırma hakkına sahiptir. Bu durumda Şirket, mümkün olduğu ölçüde makul bir süre önceden Oyun içinde veya Uygulama Mağazası sayfasında duyuru yapmaya özen gösterir.</li>
+</ul>
+<ul>
+<li>Şirket'in sorumluluğu, kasıt ve ağır kusur hâlleri ile emredici mevzuat hükümleri saklı kalmak üzere, yalnızca doğrudan zararlarla sınırlıdır. Dolaylı zararlar, kâr kaybı ve veri kaybından Şirket sorumlu değildir.</li>
+</ul>
+<h2>MADDE 12 – KİŞİSEL VERİLER VE GİZLİLİK</h2>
+<ul>
+<li>Şirket, Oyun'u oynamak için Kullanıcı'dan ad, soyad, e-posta adresi, telefon numarası, adres veya doğum tarihi gibi kişisel veriler talep etmez. Oyun'da hesap, takma ad paylaşımı, sıralama listesi veya Şirket'e ait bir sunucu bulunmaz; Kullanıcı'nın girdiği şirket/oyuncu adı ve Oyun İlerlemesi verileri yalnızca Kullanıcı'nın cihazında tutulur.</li>
+</ul>
+<ul>
+<li>Reklam gösterimi ve Oyun İçi Satın Alma süreçlerinde, Şirket'ten bağımsız üçüncü taraflar (Google AdMob, RevenueCat, Apple ve Google) kendi gizlilik politikaları kapsamında cihaz ve kullanım bilgilerini (örneğin reklam kimliği, anonim uygulama kullanıcı kimliği) işleyebilir. Bu konudaki ayrıntılar Ek'teki Gizlilik Bildirimi'nde ve ayrıca yayımlanan Gizlilik Politikası ve KVKK Aydınlatma Metni'nde yer almaktadır.</li>
+</ul>
+<ul>
+<li>Kişisel verilerle ilgili olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve ilgili mevzuattan doğan Kullanıcı hakları saklıdır.</li>
+</ul>
+<h2>MADDE 13 – FİKRİ MÜLKİYET HAKLARI</h2>
+<p>"Girişimci Simülatör" adı, logosu ve Oyun'un tasarımı, grafikleri, metinleri, sesleri, karakterleri, yazılım kodu ve diğer tüm unsurları Şirket'e veya Şirket'in lisans aldığı üçüncü kişilere aittir. Kullanıcı'ya Oyun'u yalnızca kişisel ve ticari olmayan amaçlarla oynamak için kişisel, devredilemez, münhasır olmayan ve geri alınabilir bir kullanım hakkı tanınmaktadır. Bu unsurlar Şirket'in önceden izni olmaksızın kopyalanamaz, çoğaltılamaz, değiştirilemez, dağıtılamaz, satılamaz veya bunlardan türev çalışmalar yapılamaz.</p>
+<p>Kullanıcılar Oyun'a ilişkin ekran görüntüsü ve oynanış videolarını, Oyun'u kötüleyici veya yanıltıcı olmamak kaydıyla kişisel sosyal medya hesaplarında ve içerik platformlarında paylaşabilir.</p>
+<h2>MADDE 14 – TEKNİK GEREKSİNİMLER VE CİHAZ GÜVENLİĞİ</h2>
+<ul>
+<li>Oyun'u kullanabilmek için Oyun'un Uygulama Mağazası sayfasında belirtilen asgari gereksinimleri karşılayan, iOS veya Android işletim sistemli bir cihaz gerekir. Bazı özellikler (reklamlar, satın almalar) internet bağlantısı gerektirebilir; internet kullanım ücretleri Kullanıcı'ya aittir.</li>
+</ul>
+<ul>
+<li>Oyun, bildirim gönderme gibi cihaz izinleri talep edebilir. Kullanıcı bu izinleri cihaz ayarlarından dilediği zaman kapatabilir; bu durumda ilgili özellikler çalışmayabilir.</li>
+</ul>
+<ul>
+<li>Cihazın güvenliğinden ve üçüncü kişilerin eline geçmemesinden Kullanıcı sorumludur. Kullanıcı'nın cihazı üzerinden yapılan tüm işlemler Kullanıcı tarafından yapılmış sayılır.</li>
+</ul>
+<h2>MADDE 15 – SÖZLEŞME DEĞİŞİKLİKLERİ</h2>
+<p>Şirket, işbu Sözleşme'yi ve Ek'teki Gizlilik Bildirimi'ni Oyun'daki değişikliklere veya mevzuata uyum amacıyla güncelleyebilir. Güncel metin Oyun içinde ve/veya Uygulama Mağazası sayfasında yayınlandığı tarihte yürürlüğe girer. Kullanıcı aleyhine önemli değişiklikler, makul ölçüde Oyun içinde duyurulur. Değişiklikten sonra Oyun'u kullanmaya devam eden Kullanıcı, güncel Sözleşme'yi kabul etmiş sayılır; kabul etmeyen Kullanıcı Oyun'u kullanmayı bırakabilir.</p>
+<h2>MADDE 16 – SÜRE VE FESİH</h2>
+<ul>
+<li>İşbu Sözleşme süresizdir ve Kullanıcı Oyun'u kullandığı sürece yürürlükte kalır.</li>
+</ul>
+<ul>
+<li>Kullanıcı, Oyun'u cihazından kaldırarak dilediği zaman Sözleşme'yi sona erdirebilir. Bu durumda kullanılmamış Jeton ve Sanal Ürünler için herhangi bir bedel iadesi yapılmaz; iade talepleri Madde 9 kapsamında Uygulama Mağazası politikalarına tabidir.</li>
+</ul>
+<ul>
+<li>Kullanıcı'nın işbu Sözleşme'ye, özellikle Madde 7'ye aykırı davranması hâlinde Şirket, Kullanıcı'nın Oyun'a veya Oyun'un bazı özelliklerine erişimini kısıtlayabilir ya da Sözleşme'yi feshedebilir.</li>
+</ul>
+<ul>
+<li>Oyun'un yayından kaldırılması hâlinde Sözleşme kendiliğinden sona erer.</li>
+</ul>
+<h2>MADDE 17 – MÜCBİR SEBEPLER</h2>
+<p>Doğal afet, salgın hastalık, savaş, yangın, siber saldırı, elektrik veya internet altyapısında yaşanan genel arızalar, Uygulama Mağazası veya üçüncü taraf hizmet sağlayıcılarından kaynaklanan kesintiler ile Şirket'in makul kontrolü dışında gelişen ve gerekli özene rağmen önlenemeyen diğer olaylar mücbir sebep sayılır. Mücbir sebep hâllerinde Şirket, yükümlülüklerini geç veya eksik ifa etmesinden sorumlu tutulamaz.</p>
+<h2>MADDE 18 – KAYITLARIN DELİL NİTELİĞİ</h2>
+<p>İşbu Sözleşme'den doğabilecek uyuşmazlıklarda Uygulama Mağazası'nın satın alma kayıtları ile Şirket'in Destek yazışma kayıtları, 6100 sayılı Hukuk Muhakemeleri Kanunu'nun 193. maddesi kapsamında delil olarak kabul edilir. Kullanıcı'nın karşı delil sunma hakkı saklıdır.</p>
+<h2>MADDE 19 – UYUŞMAZLIKLARIN ÇÖZÜMÜ</h2>
+<p>İşbu Sözleşme'ye Türk Hukuku uygulanır. Taraflar, uyuşmazlıkları öncelikle Destek üzerinden iyi niyetle çözmeye çalışır. Kullanıcı'nın 6502 sayılı Tüketicinin Korunması Hakkında Kanun'dan doğan hakları saklı olup, Kullanıcı uyuşmazlıklarda ilgili mevzuatta belirlenen parasal sınırlar dahilinde yerleşim yerindeki Tüketici Hakem Heyetlerine veya Tüketici Mahkemelerine başvurabilir.</p>
+<h2>MADDE 20 – DİĞER HÜKÜMLER</h2>
+<ul>
+<li>İşbu Sözleşme'nin herhangi bir hükmünün geçersiz veya uygulanamaz sayılması, diğer hükümlerin geçerliliğini etkilemez.</li>
+</ul>
+<ul>
+<li>Kullanıcı, işbu Sözleşme'den doğan hak ve yükümlülüklerini üçüncü kişilere devredemez.</li>
+</ul>
+<ul>
+<li>Taraflardan birinin Sözleşme'den doğan bir hakkını kullanmaması, o haktan feragat ettiği anlamına gelmez.</li>
+</ul>
+<ul>
+<li>Apple ve Google, işbu Sözleşme'nin tarafı değildir ve Oyun'un içeriğinden veya desteğinden sorumlu değildir.</li>
+</ul>
+<ul>
+<li>İşbu Sözleşme, Ek'teki Gizlilik Bildirimi ile birlikte Taraflar arasındaki anlaşmanın tamamını oluşturur.</li>
+</ul>
+<h2>EK – GİZLİLİK BİLDİRİMİ</h2>
+<p>Bu Gizlilik Bildirimi, Şirket'in Oyun kapsamında hangi bilgileri işlediğini açıklar ve Kullanıcı Sözleşmesi'nin ayrılmaz bir parçasıdır.</p>
+<h3>1. Topladığımız Bilgiler</h3>
+<p>Oyun'u oynamak için sizden ad, soyad, e-posta adresi, telefon numarası, adres, doğum tarihi veya konum gibi kişisel bilgiler istemiyoruz. Oyun'da hesap, sıralama listesi veya Şirket'e ait bir sunucu yoktur. Oyun içinde yalnızca şunlar tutulur ve bunlar yalnızca cihazınızda saklanır:</p>
+<ul>
+<li>Oyun içinde kendi şirketinize verdiğiniz ad (Şirket/Oyuncu Adı),</li>
+</ul>
+<ul>
+<li>Oyun İlerlemesi verileri (seviye, işletmeler, Jeton ve Sanal Ürün bakiyesi, başarımlar vb.).</li>
+</ul>
+<p>Şirket/Oyuncu Adı'nın sizi tanıtmaması için gerçek adınızı veya iletişim bilginizi kullanmamanızı rica ederiz.</p>
+<h3>2. Üçüncü Taraf Hizmetler</h3>
+<p>Oyun'da Şirket'ten bağımsız aşağıdaki hizmetler kullanılır ve bu hizmetler kendi gizlilik politikalarına göre çalışır:</p>
+<ul>
+<li>Google AdMob (reklam sağlayıcısı): Reklam göstermek, reklam performansını ölçmek ve dolandırıcılığı önlemek amacıyla cihaz reklam kimliği, IP adresi, cihaz modeli ve işletim sistemi gibi bilgileri işleyebilir. Avrupa Ekonomik Alanı ve Birleşik Krallık'ta Google'ın onay mekanizması (UMP) ile, iOS cihazlarda ise Apple'ın izleme izni (ATT) ile tercihiniz alınır; rıza vermezseniz kişiselleştirilmemiş reklamlar gösterilir. Cihaz ayarlarınızdan kişiselleştirilmiş reklamları kapatabilir veya reklam kimliğinizi sıfırlayabilirsiniz.</li>
+</ul>
+<ul>
+<li>RevenueCat (satın alma doğrulama): Oyun İçi Satın Almaların doğrulanması ve "Satın alımları geri yükle" özelliği için anonim bir uygulama kullanıcı kimliği ve satın alma geçmişinizi işler. Adınız veya e-posta adresiniz RevenueCat'e iletilmez.</li>
+</ul>
+<ul>
+<li>Apple App Store / Google Play: Oyun İçi Satın Almaların ödeme işlemlerini yürütür. Ödeme ve kart bilgileriniz Şirket ile paylaşılmaz.</li>
+</ul>
+<p>Kullanılan üçüncü taraf hizmetlerin güncel listesine ve gizlilik politikalarına ait bağlantılar Oyun'un Uygulama Mağazası sayfasında ve/veya Oyun içindeki ayarlar bölümünde yer alır.</p>
+<h3>3. Bilgilerin Kullanımı ve Paylaşımı</h3>
+<ul>
+<li>Şirket/Oyuncu Adı ve Oyun İlerlemesi yalnızca cihazınızda tutulur ve Oyun'u çalıştırmak ve ilerlemenizi saklamak için kullanılır; Şirket bu verilere erişmez.</li>
+</ul>
+<ul>
+<li>Şirket, kişisel verilerinizi satmaz ve reklam amacıyla üçüncü kişilerle paylaşmaz.</li>
+</ul>
+<ul>
+<li>Şirket, yalnızca yasal bir zorunluluk bulunması veya yetkili adli ya da idari makamlarca usulüne uygun şekilde talep edilmesi hâlinde ilgili bilgileri paylaşabilir.</li>
+</ul>
+<h3>4. Saklama ve Silme</h3>
+<p>Oyun İlerlemesi ve Şirket/Oyuncu Adı yalnızca cihazınızda (ve Oyun'un cihaz üzerindeki yerel yedeğinde) tutulur; Oyun'u cihazınızdan sildiğinizde bu veriler de silinir. Şirket'in sunucularında tutulan oyun verisi bulunmadığından sunucu tarafında silme gerekmez. Üçüncü taraf hizmet sağlayıcılarda tutulan verilerle ilgili talepleriniz için <a href="mailto:destek@moodzyapp.com">destek@moodzyapp.com</a> adresine yazabilirsiniz.</p>
+<h3>5. Çocukların Gizliliği</h3>
+<p>Oyun, 13 yaş ve üzeri kullanıcılara yöneliktir; 13 yaşından küçük çocuklara yönelik değildir ve Şirket, 13 yaşından küçük çocuklardan bilerek kişisel veri toplamaz. 18 yaşından küçük kullanıcılar satın almaları ebeveyn veya yasal temsilci onayıyla yapmalıdır. Ebeveynler, Uygulama Mağazası'nın ebeveyn denetimi özelliklerini kullanabilir ve her türlü soru için Destek'e başvurabilir.</p>
+<h3>6. Güvenlik</h3>
+<p>Şirket, işlenen verilerin korunması için makul teknik önlemleri alır. Ancak internet üzerinden yapılan hiçbir veri aktarımının tamamen güvenli olduğu garanti edilemez.</p>
+<h3>7. Haklarınız ve İletişim</h3>
+<p>KVKK'nın 11. maddesi kapsamındaki haklarınızı kullanmak veya gizlilikle ilgili sorularınız için <a href="mailto:destek@moodzyapp.com">destek@moodzyapp.com</a> adresinden bize ulaşabilirsiniz.</p>
+<h3>8. Değişiklikler</h3>
+<p>Bu Gizlilik Bildirimi güncellenebilir. Güncel metin Oyun içinde ve/veya Uygulama Mağazası sayfasında yayınlandığı tarihte yürürlüğe girer.</p>
+    </article>
+  </main>
+  <footer class="border-t border-white/10 px-4 py-8 text-center text-sm text-white/60 sm:px-6 lg:px-8">
+    <nav class="mb-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <a href="girisimci-simulator-kullanici-sozlesmesi.html">Kullanıcı Sözleşmesi</a>
+      <a href="girisimci-simulator-gizlilik.html">Gizlilik Politikası ve KVKK</a>
+      <a href="girisimci-simulator-destek.html">Destek</a>
+    </nav>
+    <p>&copy; Moodzy Yazılım Sanayi ve Ticaret Anonim Şirketi &middot; <a href="mailto:destek@moodzyapp.com">destek@moodzyapp.com</a></p>
+  </footer>
+</body>
+</html>
