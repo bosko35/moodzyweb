@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash)</script>
+<base href="/toekart/">
+<meta charset="utf-8">
+<title>Toe Kart: drive with your feet</title>
+<meta name="description" content="Toe Kart is a driving game you play with your feet. Left toes brake, right toes hit the gas, and every video takes you to a new country.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f74b8">
+<meta property="og:title" content="Toe Kart: drive with your feet">
+<meta property="og:description" content="Left toes brake. Right toes hit the gas. A new country in every video.">
+<link rel="canonical" href="https://www.moodzyapp.com/toekart/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.moodzyapp.com/toekart/">
+<meta property="og:image" content="https://www.moodzyapp.com/toekart/resim/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toe Kart: drive the world with your feet. A bull blocks the road, and two feet with polka-dot nails rest on the brake and gas pedals.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@toekart">
+<link rel="icon" href="resim/toekart.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+<script data-goatcounter="https://toekart.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="k-ten" x1="0" x2="1"><stop offset="0" stop-color="#FFD9BC"/><stop offset=".6" stop-color="#F6B78F"/><stop offset="1" stop-color="#DE936B"/></linearGradient>
+<linearGradient id="k-oje" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4A3D"/><stop offset="1" stop-color="#C90F18"/></linearGradient>
+<linearGradient id="k-kasa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC4A"/><stop offset="1" stop-color="#FFA915"/></linearGradient>
+</defs></svg>
+<a class="atla" href="#how" data-i="atla">Skip to how it works</a>
+
+<header class="ust">
+  <a class="marka" href="#top"><img src="resim/toekart.svg" width="44" height="44" alt=""><span lang="en">TOE KART</span></a>
+  <nav class="yollar" aria-label="Page" data-i-aria="nav_sayfa">
+    <a href="#how" data-i="nav_nasil">How to play</a>
+    <a href="#countries" data-i="nav_ulke">Countries</a>
+    <a href="#game" data-i="nav_oyun">The game</a>
+  </nav>
+  <div class="ayar">
+    <button type="button" id="ses" aria-pressed="false" aria-labelledby="sesYazi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="dalga" d="M16.5 8.200a5.200 5.200 0 0 1 0 7.600M19 5.500a9 9 0 0 1 0 13"/><path class="yok" d="m17 9 5 6M22 9l-5 6"/></svg><span id="sesYazi" data-i="ses_ac">Sound is off</span></button>
+    <button type="button" id="dil" lang="tr" aria-label="Türkçe">TR</button>
+  </div>
+</header>
+
+<main>
+<section id="top" class="ilk" data-durak="d_ilk">
+  <div class="isin" aria-hidden="true"></div>
+  <div class="baslik">
+    <h1 data-i="h1">DRIVE THE WORLD <br class="dar">WITH YOUR FEET</h1>
+    <p class="kisa" data-i="kisa">Left toes brake. Right toes hit the gas.</p>
+    <div class="tirnaklar" aria-hidden="true"><ol data-tir="B"></ol><ol data-tir="G"></ol></div>
+  </div>
+
+  <div class="yan sol"><p data-i="ilk_sol">Toe Kart is a driving game you play with your toes. Every video takes you to a new country.</p><div class="tirnaklar" aria-hidden="true"><ol data-tir="B"></ol></div><div class="yuva" id="yuvaB"></div></div>
+  <div class="yan sag"><p data-i="ilk_sag">Go on, borrow these feet. <span class="klavye">Press <kbd>F</kbd> to brake and <kbd>J</kbd> for gas when a box lands.</span><span class="parmakla">Tap BRAKE or GAS when a box lands.</span></p><div class="tirnaklar" aria-hidden="true"><ol data-tir="G"></ol></div><div class="yuva" id="yuvaG"></div></div>
+
+  <div class="kokpit" id="kokpit">
+    <div class="cam" id="cam">
+      <video id="yol" muted playsinline webkit-playsinline preload="auto" poster="video/yol-ilk.webp" src="video/yol.mp4" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+      <p class="patla" id="patla" aria-hidden="true"><span lang="en">TOE KART!</span><canvas hidden></canvas></p>
+      <p class="balon" id="balon" aria-hidden="true" data-i="balon">SAME NAILS,<br>PLEASE.</p>
+    </div>
+    <div class="pano" aria-hidden="true">
+      <svg viewBox="0 0 1000 150" preserveAspectRatio="none"><path class="govde" d="M-20 34Q500-22 1020 34V152H-20z"/><path class="dikis" d="M-20 50Q500-6 1020 50"/></svg>
+      <div class="gosterge g1"><b id="isi">28°C</b><span data-i="isi">TOE TEMP</span></div>
+      <div class="gosterge g2"><b id="hiz">0</b><span>km/h</span></div>
+      <div class="gosterge g3"><b class="vites" id="vites"><i>P</i><i>R</i><i>N</i><i>D</i></b><span data-i="oto">AUTOMATIC</span></div>
+    </div>
+    <div class="ayaklik" id="ayaklik">
+      <noscript><img src="ayak/ilk/rest.webp" width="864" height="672" alt="" style="width:100%;height:auto"></noscript>
+      <canvas id="ayak" width="864" height="672" role="img" aria-label="Two feet with red dotted nail polish on a brake and a gas pedal" data-i-aria="ayak_alt"></canvas>
+      <button type="button" class="bas basB" id="basB"><span data-i="fren">BRAKE</span></button>
+      <button type="button" class="bas basG" id="basG"><span data-i="gaz">GAS</span></button>
+      <p class="ipucu" id="ipucu" data-i="ipucu">Tap with your thumbs</p>
+    </div>
+    <canvas id="serit" aria-hidden="true"></canvas>
+    <div class="bitis" id="bitis" hidden>
+      <p id="sonuc" role="status"></p>
+      <a class="dugme" id="bitisIzle" target="_blank" rel="noopener" href="https://youtube.com/shorts/fxc5GoJx9-g" data-i="bitis_izle">Now use your own toes</a>
+      <button type="button" class="dugme ikinci" id="tekrar" data-i="tekrar">Again</button>
+      <p class="devam" data-i="devam"><span class="klavye">Press <kbd>J</kbd></span><span class="parmakla">Tap GAS</span> to drive on</p>
+    </div>
+  </div>
+  <p class="uyari" lang="en">JUST A GAME. NEVER WHILE DRIVING.</p>
+</section>
+
+<section id="how" class="nasil" data-durak="d_nasil">
+  <h2 data-i="n_baslik">PUT BOTH FEET <br>ON THE FLOOR</h2>
+  <div class="sahne" id="sahne">
+    <div class="telefon"><div class="ekran" id="nasilEkran" role="img" aria-label="Moments from the Nicaragua video: boxes roll down two lanes and the feet press the pedals" data-i-aria="n_ekran"><noscript><img src="resim/how/2.webp" alt=""></noscript></div></div>
+    <svg class="coraplar" viewBox="0 0 520 404" aria-hidden="true"><defs><clipPath id="corapk"><path d="M84 404C84 340 78 296 66 250 50 190 40 152 44 112 47 80 62 62 84 52 110 38 140 30 170 30 206 30 226 52 224 92 222 140 206 180 204 240 202 300 206 350 206 404z"/></clipPath></defs>
+      <g class="kutucuk kB"><path d="M24 22H236L250 168H4z"/></g><g class="kutucuk kG"><path d="M284 22H496L516 168H270z"/></g>
+      <g class="corap cB"><path class="golge" d="M96 404C92 340 84 296 72 250 56 190 44 152 48 112 51 80 66 62 88 52 114 38 144 30 174 30 210 30 230 52 228 92 226 140 210 180 208 240 206 300 212 350 214 404z"/><g class="ayakc"><path d="M84 404C84 340 78 296 66 250 50 190 40 152 44 112 47 80 62 62 84 52 110 38 140 30 170 30 206 30 226 52 224 92 222 140 206 180 204 240 202 300 206 350 206 404z" fill="#fff6e0"/><g clip-path="url(#corapk)" fill="none" stroke="#f2382c" stroke-width="25"><path d="M10 172q130-34 250 0M10 224q130-34 250 0M10 276q130-34 250 0M10 328q130-34 250 0M10 380q130-34 250 0"/><path d="M20 20H250V96Q130 62 20 128z" fill="#f2382c" stroke="none"/></g><path d="M146 66q6-30 34-30 32 2 32 36-2 34-34 36-36-4-32-42z" fill="url(#k-ten)" stroke="#121826" stroke-width="7"/><rect x="160" y="43" width="40" height="33" rx="15" fill="url(#k-oje)" stroke="#121826" stroke-width="6"/><path d="M168 57q2-7 10-8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M146 84l-13 6M160 106l-6 13M192 106l5 12" stroke="#121826" stroke-width="5" stroke-linecap="round"/><path d="M84 404C84 340 78 296 66 250 50 190 40 152 44 112 47 80 62 62 84 52 110 38 140 30 170 30 206 30 226 52 224 92 222 140 206 180 204 240 202 300 206 350 206 404" fill="none" stroke="#121826" stroke-width="9" stroke-linejoin="round"/></g></g>
+      <g transform="translate(520 0) scale(-1 1)"><g class="corap cG"><path class="golge" d="M96 404C92 340 84 296 72 250 56 190 44 152 48 112 51 80 66 62 88 52 114 38 144 30 174 30 210 30 230 52 228 92 226 140 210 180 208 240 206 300 212 350 214 404z"/><g class="ayakc"><path d="M84 404C84 340 78 296 66 250 50 190 40 152 44 112 47 80 62 62 84 52 110 38 140 30 170 30 206 30 226 52 224 92 222 140 206 180 204 240 202 300 206 350 206 404z" fill="#fff6e0"/><g clip-path="url(#corapk)" fill="none" stroke="#0fb765" stroke-width="25"><path d="M10 172q130-34 250 0M10 224q130-34 250 0M10 276q130-34 250 0M10 328q130-34 250 0M10 380q130-34 250 0"/><path d="M20 20H250V96Q130 62 20 128z" fill="#0fb765" stroke="none"/></g><path d="M84 404C84 340 78 296 66 250 50 190 40 152 44 112 47 80 62 62 84 52 110 38 140 30 170 30 206 30 226 52 224 92 222 140 206 180 204 240 202 300 206 350 206 404" fill="none" stroke="#121826" stroke-width="9" stroke-linejoin="round"/></g></g></g>
+    </svg>
+  </div>
+  <div class="anlat">
+    <ol class="adimlar">
+      <li data-i="n_1">Play a Toe Kart video. Put your phone where your feet can see it.</li>
+      <li data-i="n_2"><b class="kutu kf">BRAKE</b> is for your left toes, <b class="kutu kg">GAS</b> is for your right. When a box lands, tap the floor.</li>
+      <li data-i="n_3">Count the ones you miss. Be honest, your feet know.</li>
+    </ol>
+    <dl class="karne">
+      <div><dt>0</dt><dd data-i="n_0">LEGEND</dd></div><div><dt>1–3</dt><dd data-i="n_13">LEARNER</dd></div><div><dt>4+</dt><dd data-i="n_4">TAKE THE BUS</dd></div>
+    </dl>
+    <p class="not" data-i="n_not">About 40 seconds a video. No controller, no download.</p>
+  </div>
+</section>
+
+<section id="countries" class="yolbant" data-durak="d_yol">
+  <h2 data-i="y_baslik">SIX COUNTRIES, <br>ZERO HANDS</h2>
+  <p data-i="y_alt">Every country gets its own road, its own troublemaker and its own nails.</p>
+  <div class="yolserit" aria-hidden="true">
+    <svg class="araba" id="araba" viewBox="-24 188 1150 722"><g id="kartcizim"><rect x="148" y="566" width="60" height="130" rx="26" fill="#8E1720" stroke="#121826" stroke-width="18"/><g class="kp kp1"><path d="M179.8 720V581C163 560 162 521 168 501C172 460 199 446 227.0 446S282 460 286 501C292 521 291 560 274.2 581V720z" fill="url(#k-ten)" stroke="#121826" stroke-width="22" stroke-linejoin="round"/><rect x="195" y="466" width="64" height="55" rx="27" fill="url(#k-oje)" stroke="#121826" stroke-width="13"/><circle cx="207.0" cy="550.799" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="212.0" cy="550.799" r="8" fill="#121826"/><circle cx="247.0" cy="550.799" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="252.0" cy="550.799" r="8" fill="#121826"/><ellipse cx="227.0" cy="588.799" rx="11" ry="13" fill="#121826"/></g><rect x="252" y="566" width="60" height="130" rx="26" fill="#8E1720" stroke="#121826" stroke-width="18"/><g class="kp kp2"><path d="M284.4 720V556C267 534 266 492 272 472C276 429 304 414 334.0 414S392 429 396 472C402 492 401 534 383.6 556V720z" fill="url(#k-ten)" stroke="#121826" stroke-width="22" stroke-linejoin="round"/><rect x="301" y="434" width="67" height="58" rx="28" fill="url(#k-oje)" stroke="#121826" stroke-width="13"/><circle cx="314.0" cy="521.585" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="319.0" cy="521.585" r="8" fill="#121826"/><circle cx="354.0" cy="521.585" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="359.0" cy="521.585" r="8" fill="#121826"/><path d="M315.0 551.585q19 20 38 0" fill="none" stroke="#121826" stroke-width="10" stroke-linecap="round"/></g><rect x="360" y="566" width="60" height="130" rx="26" fill="#8E1720" stroke="#121826" stroke-width="18"/><g class="kp kp3"><path d="M393.0 720V529C375 506 374 462 380 441C384 396 414 380 445.0 380S506 396 510 441C516 462 515 506 497.0 529V720z" fill="url(#k-ten)" stroke="#121826" stroke-width="22" stroke-linejoin="round"/><rect x="410" y="400" width="70" height="60" rx="29" fill="url(#k-oje)" stroke="#121826" stroke-width="13"/><circle cx="425.0" cy="490.372" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="430.0" cy="490.372" r="8" fill="#121826"/><circle cx="465.0" cy="490.372" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="470.0" cy="490.372" r="8" fill="#121826"/><path d="M422.0 520.372h46q-4 30-23 30t-23-30z" fill="#121826"/></g><rect x="472" y="566" width="60" height="130" rx="26" fill="#8E1720" stroke="#121826" stroke-width="18"/><g class="kp kp4"><path d="M505.8 720V502C486 478 485 431 492 409C496 361 528 344 561.0 344S626 361 630 409C637 431 636 478 616.2 502V720z" fill="url(#k-ten)" stroke="#121826" stroke-width="22" stroke-linejoin="round"/><rect x="524" y="364" width="75" height="64" rx="31" fill="url(#k-oje)" stroke="#121826" stroke-width="13"/><circle cx="541.0" cy="458.087" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="546.0" cy="458.087" r="8" fill="#121826"/><circle cx="581.0" cy="458.087" r="17" fill="#fff" stroke="#121826" stroke-width="9"/><circle cx="586.0" cy="458.087" r="8" fill="#121826"/><path d="M542.0 488.087q19 20 38 0" fill="none" stroke="#121826" stroke-width="10" stroke-linecap="round"/></g><rect x="596" y="520" width="70" height="170" rx="30" fill="#8E1720" stroke="#121826" stroke-width="18"/><g class="kp kp5"><path d="M627.2 720V479C595 439 592 361 604 323C611 242 664 214 720.0 214S829 242 836 323C848 361 845 439 812.8 479V720z" fill="url(#k-ten)" stroke="#121826" stroke-width="26" stroke-linejoin="round"/><rect x="655" y="240" width="130" height="112" rx="52" fill="url(#k-oje)" stroke="#121826" stroke-width="16"/><path d="M680 284q2-20 22-24" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"/><circle cx="686" cy="402" r="32" fill="#fff" stroke="#121826" stroke-width="13"/><circle cx="697" cy="402" r="16" fill="#121826"/><circle cx="764" cy="402" r="32" fill="#fff" stroke="#121826" stroke-width="13"/><circle cx="775" cy="402" r="16" fill="#121826"/><path d="M686 462q40 42 80 0" fill="none" stroke="#121826" stroke-width="15" stroke-linecap="round"/></g><path d="M912 680L884 566" stroke="#121826" stroke-width="26" stroke-linecap="round"/><ellipse cx="880" cy="544" rx="34" ry="92" transform="rotate(-22 880 544)" fill="none" stroke="#121826" stroke-width="44"/><ellipse cx="880" cy="544" rx="34" ry="92" transform="rotate(-22 880 544)" fill="none" stroke="#E8262B" stroke-width="18"/><path d="M84 700L66 560H112L150 690z" fill="#2B3240" stroke="#121826" stroke-width="20" stroke-linejoin="round"/><path d="M4 508Q0 488 22 488H126Q144 488 144 506V540Q144 558 126 558H28Q10 558 8 540z" fill="#E8262B" stroke="#121826" stroke-width="24" stroke-linejoin="round"/><path d="M112 676Q118 640 160 640H800Q850 642 890 668L1040 772Q1072 798 1060 822Q1052 836 1026 836H170Q120 836 116 790z" fill="url(#k-kasa)" stroke="#121826" stroke-width="26" stroke-linejoin="round"/><path d="M178 672H790Q832 674 862 694" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".7"/><path d="M972 832H1050V796Q1050 780 1066 780H1086Q1102 780 1102 796V862Q1102 880 1084 880H972z" fill="#E8262B" stroke="#121826" stroke-width="24" stroke-linejoin="round"/><path d="M330 836H760" stroke="#121826" stroke-width="40" stroke-linecap="round"/><path d="M722 566Q780 620 842 566" fill="none" stroke="#121826" stroke-width="62" stroke-linecap="round"/><path d="M722 566Q780 620 842 566" fill="none" stroke="#F6B78F" stroke-width="34" stroke-linecap="round"/><circle cx="852" cy="554" r="32" fill="#FFD0AE" stroke="#121826" stroke-width="16"/><g class="kt" style="transform-origin:218px 776px"><circle cx="218" cy="776" r="112" fill="#2B3240" stroke="#121826" stroke-width="26"/><circle cx="218" cy="776" r="74" fill="none" stroke="#FF3B30" stroke-width="13"/><circle cx="218" cy="776" r="40" fill="#fff" stroke="#121826" stroke-width="14"/><path d="M218 711V725M218 841V827M153 776H167M283 776H269" stroke="#121826" stroke-width="12" stroke-linecap="round"/></g><g class="kt" style="transform-origin:874px 788px"><circle cx="874" cy="788" r="100" fill="#2B3240" stroke="#121826" stroke-width="26"/><circle cx="874" cy="788" r="66" fill="none" stroke="#FF3B30" stroke-width="13"/><circle cx="874" cy="788" r="36" fill="#fff" stroke="#121826" stroke-width="14"/><path d="M874 731V742M874 845V834M817 788H828M931 788H920" stroke="#121826" stroke-width="12" stroke-linecap="round"/></g><g transform="translate(462 694) skewX(-20)"><path d="M0 0H152V34H104V112H62V34H0zM170 0H212V38L254 0H310L250 54L314 112H258L212 70V112H170zM-92 0H-30V24H-92zM-60 44H-8V68H-60z" fill="#121826" stroke="#121826" stroke-width="34" stroke-linejoin="round"/><path d="M0 0H152V34H104V112H62V34H0zM170 0H212V38L254 0H310L250 54L314 112H258L212 70V112H170z" fill="#fff"/><path d="M-92 0H-30V24H-92zM-60 44H-8V68H-60z" fill="#FF3B30"/></g></g></svg>
+  </div>
+</section>
+
+<div id="bolumler"></div>
+<noscript>
+  <section class="jssiz"><h2>THE EPISODES</h2><ul>
+    <li><a href="https://youtube.com/shorts/-5mxXma3fgE">Italy, Stelvio Pass</a></li>
+    <li><a href="https://youtube.com/shorts/HSKdgb5Z254">Nicaragua, Masaya Volcano</a></li>
+    <li><a href="https://youtube.com/shorts/fxc5GoJx9-g">Spain, Ronda</a></li>
+    <li><a href="https://youtube.com/shorts/IzV_SsPgel0">Japan, Kawazu Loop Bridge</a></li>
+    <li><a href="https://youtube.com/shorts/7sK3h8zSyXI">United Kingdom, Tower Bridge to Giant's Causeway</a></li>
+    <li><a href="https://youtube.com/shorts/l8CGciX3u70">Brazil, Natal to Serra do Rio do Rastro</a></li>
+  </ul></section>
+</noscript>
+
+<section id="game" class="oyun" data-durak="d_oyun">
+  <div class="oyunyazi">
+    <h2 data-i="o_baslik">THE GAME IS <br>IN THE WORKS</h2>
+    <p data-i="o_1">Same roads, same toes, but this time you really drive. Two thumbs on a phone, two arrow keys on a computer.</p>
+    <p class="not" data-i="o_2">No date yet. When it is ready, we will say so on Instagram and YouTube.</p>
+  </div>
+  <figure class="oyuntel">
+    <div class="telefon"><div class="ekran" id="oyunEkran" role="img" aria-label="Game screen: a friendly bull stops the car and says: same nails, please" data-i-aria="o_ekran"><noscript><img src="resim/game/3.webp" alt=""></noscript></div></div>
+    <span class="serit1" aria-hidden="true" data-i="o_serit">IN THE WORKS&ensp;IN THE WORKS&ensp;IN THE WORKS</span>
+    <figcaption data-i="o_alt">A real screen from the unfinished game.</figcaption>
+  </figure>
+</section>
+
+<section id="next" class="siradaki" data-durak="d_sira">
+  <div class="bulut b1" aria-hidden="true"></div><div class="bulut b2" aria-hidden="true"></div>
+  <h2 data-i="s_baslik">WHICH COUNTRY <br>NEXT? 🌍</h2>
+  <p data-i="s_1">Every video ends with this question. Leave your country under the newest one.</p>
+  <div class="dugmeler">
+    <a class="dugme" id="enYeni" target="_blank" rel="noopener" href="https://www.youtube.com/@toekart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.500C2 5.500 3.500 5 5 5h14c1.500 0 3 .5 3 2.500v9c0 2-1.500 2.500-3 2.500H5c-1.500 0-3-.5-3-2.500zM10 8.500v7l6-3.500z" fill-rule="evenodd"/></svg><span data-i="s_yt">Answer on YouTube</span></a>
+    <a class="dugme ikinci" target="_blank" rel="noopener" href="https://www.instagram.com/toekart/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.500h10A4.500 4.500 0 0 1 21.500 7v10a4.500 4.500 0 0 1-4.500 4.500H7A4.500 4.500 0 0 1 2.500 17V7A4.500 4.500 0 0 1 7 2.500zM7 5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm5 2.300a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 2.500a2.200 2.200 0 1 0 0 4.400 2.200 2.200 0 0 0 0-4.400zM17 5.900a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z" fill-rule="evenodd"/></svg><span data-i="s_ig">Answer on Instagram</span></a>
+  </div>
+  <div class="adalar" id="adalar" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="alt">
+  <p class="levha2" lang="en"><span>JUST A GAME.</span> <span>NEVER WHILE DRIVING.</span></p>
+  <p class="oyunnot" data-i="a_oyun"></p>
+  <p class="takip"><span data-i="a_takip">Follow the feet:</span> <a href="https://www.instagram.com/toekart/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.youtube.com/@toekart" target="_blank" rel="noopener">YouTube</a> <a href="https://x.com/toekart" target="_blank" rel="noopener" aria-label="X (Twitter)">X</a></p>
+  <p class="takip yasal"><a href="privacy/">Privacy · Gizlilik</a> <a href="terms/">Terms · Şartlar</a> <a href="support/">Support · Destek</a></p>
+  <p class="kucuk" data-i="a_kucuk">The animations are made with the help of AI. The roads, animals and volcanoes are cartoon versions of the real ones. The tunes are old melodies in our own arrangements.</p>
+</footer>
+
+<script src="bolumler.js"></script>
+<script src="logo.js"></script>
+<script src="sayfa.js"></script>
+</body>
+</html>
