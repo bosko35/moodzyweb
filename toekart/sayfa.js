@@ -22,7 +22,7 @@ const TR={
  y_baslik:n=>`${n} ÜLKE, <br>SIFIR EL`,y_alt:'Her ülkenin kendi yolu, kendi baş belası ve kendi ojesi var.',
  izle:ad=>`${ad} videosunu YouTube'da izle`,boya:ad=>`<span class="boyali">${ad[0]}</span>${ad.slice(1).replace(' ','<br>')}`,ezgi_ad:'Ezgi:',
  j_tabela:'SIRADAKİ<br>DURAK',
- o_baslik:'OYUNU DA <br>YAPIYORUZ',o_1:'Yollar aynı, parmaklar aynı ama bu kez gerçekten sen sürüyorsun. Telefonda iki başparmak, bilgisayarda iki ok tuşu.',
+ o_baslik:'OYUNU DA <br>YAPIYORUZ',o_1:'Yollar aynı, parmaklar aynı ama bu kez gerçekten sen sürüyorsun. Bir telefon ve iki başparmak yeter.',
  o_2:"Henüz tarih yok. Hazır olunca Instagram ve YouTube'da söyleriz.",o_ekran:'Oyun ekranı: dost canlısı bir boğa arabayı durdurup aynı ojeden istiyor',o_serit:'YAPIM AŞAMASINDA&ensp;YAPIM AŞAMASINDA&ensp;YAPIM AŞAMASINDA',o_alt:'Henüz bitmemiş oyundan gerçek bir ekran.',
  s_baslik:'SIRADAKİ <br>ÜLKE HANGİSİ? 🌍',s_1:'Her video bu soruyla bitiyor. Ülkeni en yeni videonun altına yaz.',s_yt:"YouTube'da yaz",s_ig:"Instagram'da yaz",s_bos:'SENİNKİ?',
  a_takip:'Ayakları takip et:',a_oyun:'Bu yalnız bir oyun. Araba kullanırken asla oynama.',a_kucuk:'Animasyonlar yapay zekâ yardımıyla yapılıyor. Yollar, hayvanlar ve yanardağlar gerçeklerinin çizgi film hâli. Müzikler eski ezgilerin kendi düzenlememiz.',
@@ -32,6 +32,19 @@ const EN={y_baslik:n=>`${n} COUNTRIES, <br>ZERO HANDS`,izle:ad=>`Watch ${ad} on 
  j_tabela:'COMING<br>NEXT',s_bos:'YOURS?',
  d_ilk:'START',d_nasil:'HOW TO PLAY',d_yol:'COUNTRIES',d_oyun:'THE GAME',d_sira:'YOUR TURN',ileri:ad=>`Gas: next, ${ad}`,geri:ad=>`Brake: back, ${ad}`,surucu:'Drive the page',sayfa:document.title,
  ses_kapa:'Sound is on',tam:'PERFECT!',iyi:'NICE!',yanlis:'OTHER FOOT!',sonuc:n=>`${n} OF 10 TOES ON THE BEAT`};
+// ───────── mağaza düğmesi: iPhone App Store'a, Android Google Play'e gider, bilgisayarda ikisi birden görünür.
+// true: oyun o mağazada açıldı, düğme çalışır. false: COMING SOON yazar ve bağlantı olmaz.
+const MAGAZA={ios:false,android:false},MAGAZA_YER={ios:'https://apps.apple.com/app/id6852151631',android:'https://play.google.com/store/apps/details?id=com.moodzy.toekart'};
+const CIHAZ=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'ios':/Android/.test(navigator.userAgent)?'android':'';
+for(const[m,en,de,den]of[['ios','the App Store',"App Store'da","App Store'dan"],['android','Google Play',"Google Play'de","Google Play'den"]]){
+  const v=MAGAZA[m];EN[`m_${m}_b`]=v?'GET THE GAME':'COMING SOON';TR[`m_${m}_b`]=v?'OYUNU İNDİR':'ÇOK YAKINDA';EN[`m_${m}_k`]=(v?'on ':'to ')+en;TR[`m_${m}_k`]=v?den:de;
+  for(const a of document.querySelectorAll(`.magaza[data-m=${m}]`)){a.hidden=!!CIHAZ&&CIHAZ!==m;if(v){a.href=MAGAZA_YER[m];if(!CIHAZ){a.target='_blank';a.rel='noopener'}}}
+}
+if(MAGAZA.ios||MAGAZA.android){
+  const iki=MAGAZA.ios&&MAGAZA.android,tel=MAGAZA.ios?'iPhone':'Android',obur=MAGAZA.ios?'Android':'iPhone';
+  Object.assign(EN,{o_baslik:'THE GAME <br>IS HERE',o_2:iki?'Free on iPhone and Android.':`Free on ${tel}. Coming soon to ${obur}.`,o_serit:'SHOES OFF&ensp;SHOES OFF&ensp;SHOES OFF',o_alt:'A real screen from the game.'});
+  Object.assign(TR,{o_baslik:'OYUN <br>ÇIKTI',o_2:iki?"iPhone'da ve Android'de ücretsiz.":`${MAGAZA.ios?"iPhone'da":"Android'de"} ücretsiz. ${MAGAZA.ios?"Android'e":"iPhone'a"} de yakında geliyor.`,o_serit:'AYAKKABILARI ÇIKAR&ensp;AYAKKABILARI ÇIKAR&ensp;AYAKKABILARI ÇIKAR',o_alt:'Oyundan gerçek bir ekran.'});
+}
 let dil='en';
 const LISTE=window.TOEKART?.bolumler||[],YAYIN=LISTE.filter(b=>b.durum==='yayinda'),ENYENI=YAYIN[YAYIN.length-1];
 const SAYILAR={en:'ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN'.split(' '),tr:'SIFIR BİR İKİ ÜÇ DÖRT BEŞ ALTI YEDİ SEKİZ DOKUZ ON'.split(' ')};
