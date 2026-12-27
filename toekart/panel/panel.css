@@ -57,7 +57,9 @@ main{padding:24px 24px 64px;min-width:0}
 .kisiler{display:grid;grid-template-columns:auto minmax(0,1fr) repeat(3,auto);gap:7px 14px;align-items:baseline;font-size:14px}
 .kisiler .b{color:var(--soluk);font-size:12.5px;text-align:right}.kisiler .n{text-align:right;font-variant-numeric:tabular-nums}.kisiler .n b{font-size:17px}
 .kisiler .n .iyi{color:var(--iyi)}.kisiler .n .kotu{color:var(--kotu)}
-.indirme{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--cizgi);margin-top:12px;padding-top:11px;font-size:14px}
+.indirme{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-top:1px solid var(--cizgi);margin-top:14px;padding-top:12px}.indirme .tus{flex:none}
+.yaz{display:grid;gap:12px}.yaz label{display:grid;gap:4px;font-size:14px;font-weight:500}.yaz input{width:100%;min-height:44px;border:1px solid var(--taban);border-radius:9px;padding:9px 12px;font-size:16px;font-weight:400;min-width:0;background:#fff;-webkit-appearance:none;appearance:none}.yaz .dugmeler{margin-top:4px}
+.hata{color:var(--kotu);font-size:14px}.hata:empty{display:none}dialog p.hata{margin-bottom:14px}.yaz p.hata{margin:0}
 .nokta{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
 .not{display:grid;gap:0}
 .not a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--cizgi);text-decoration:none}
