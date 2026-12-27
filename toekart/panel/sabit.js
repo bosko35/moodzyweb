@@ -1,14 +1,26 @@
 'use strict';
-/* sabit.js: oyunun değişmeyen adları (level, ülke, ürün, telefon). İçinde sayı ya da oyuncu yok. Kaynak: oyun/kaynak/ortak/levels.json, oyun/web/giysi/kasa.js. */
+/* sabit.js: oyunun değişmeyen adları (level, ülke, ürün, telefon). İçinde sayı ya da oyuncu yok. Kaynak: oyun/kaynak/ortak/levels.json, oyun/web/giysi/kasa.js, güncelleme için magaza-gelir/guncelleme-1/level-listesi-*.json (uret/liste.mjs ikisini karşılaştırır). */
 (function (kok) {
 const GUN = 864e5, TR = 3 * 36e5, gunBasi = t => Math.floor((t + TR) / GUN) * GUN - TR;   // gün sınırı Türkiye saati
 const EZGI = [['twinkle','Twinkle, Twinkle, Little Star',2],['cucaracha','La Cucaracha',2],['surprise','Surprise Symphony',2],['newworld','From the New World',2],['lullaby','Brahms’ Lullaby',2],['ode','Ode to Joy',2],['canon','Pachelbel’s Canon',3],['frere','Frère Jacques',3],['turkish','Turkish March',3],['macdonald','Old MacDonald',3],['mountain','Hall of the Mountain King',3],['sailor','Up She Rises',3],['nachtmusik','Eine kleine Nachtmusik',3],['spring','Spring',3],['furelise','Für Elise',3],['toreador','Toreador Song',3],['danube','The Blue Danube',3],['wedding','Wedding March',3],['entertainer','The Entertainer',4],['sym5','Symphony No. 5',4],['napoli','Neapolitan Dance',4],['sym25','Symphony No. 25',4],['minute','Minute Waltz',4],['liberty','The Liberty Bell',4]].map(([id, ad, tus]) => ({ id, ad, tus, kez: 1 }));
-for (let i = 24; i < 52; i++) { const b = EZGI[i - 24]; EZGI.push({ id: b.id + '_2', ad: b.ad.replace(/ \(.*/, '') + ` (${b.kez + 1}. tur)`, tus: Math.min(4, b.tus + 1), kez: b.kez + 1 }); }
-const ULKE = { nikaragua: ['Nikaragua'], ispanya: ['İspanya'], japonya: ['Japonya'], birlesikkrallik: ['Birleşik Krallık'], brezilya: ['Brezilya'], fransa: ['Fransa'], mexico: ['Meksika'], canada: ['Kanada'], united_states: ['ABD'], indonesia: ['Endonezya'], philippines: ['Filipinler'], south_korea: ['Güney Kore'], vietnam: ['Vietnam'] };
-const LEVEL = [null];
-for (let no = 1, e = 0; no <= 65; no++) { const b = no % 5 ? EZGI[e++] : null; LEVEL.push(b ? { no, tur: 'ezgi', id: b.id, ad: b.ad, tus: b.tus, sinir: 2 } : { no, tur: 'ulke', id: null, ad: `${no / 5}. ülke durağı`, sinir: no <= 10 ? 8 : 5 }); }
+for (let i = 24; i < 56; i++) { const b = EZGI[i - 24]; EZGI.push({ id: b.id + '_2', ad: b.ad.replace(/ \(.*/, '') + ` (${b.kez + 1}. tur)`, tus: Math.min(4, b.tus + 1), kez: b.kez + 1 }); }
+const ULKE = { nikaragua: ['Nikaragua'], ispanya: ['İspanya'], japonya: ['Japonya'], birlesikkrallik: ['Birleşik Krallık'], brezilya: ['Brezilya'], fransa: ['Fransa'], mexico: ['Meksika'], canada: ['Kanada'], united_states: ['ABD'], indonesia: ['Endonezya'], philippines: ['Filipinler'], south_korea: ['Güney Kore'], vietnam: ['Vietnam'], turkiye: ['Türkiye'] };
+const EZ = new Map(EZGI.map(b => [b.id, b])), yarisMi = id => String(id).startsWith('y_');
+/* İki harita: 1.0'da 65 level (52 ezgi, 13 ülke), ilk güncellemede 70 (42 ezgi, 14 bonus yarış, 14 ülke). Aynı numarada başka bölüm vardır; numara yalnız kendi haritasında anlamlıdır.
+   Ülke ve yarışın hangisi olduğu oyuncunun evine göre değişir, o yüzden yerinde ad yerine sıra yazar. Yarışta hata sınırı yoktur ve bitmemesi yolu kesmez. */
+const EZGI70 = 'twinkle cucaracha newworld lullaby ode frere turkish macdonald sailor nachtmusik spring toreador danube wedding sym5 napoli sym25 liberty surprise_2 canon_2 mountain_2 furelise_2 entertainer_2 minute_2 turkish_2 macdonald_2 sailor_2 nachtmusik_2 spring_2 toreador_2 danube_2 wedding_2 sym5_2 napoli_2 sym25_2 liberty_2 twinkle_2_2 cucaracha_2_2 newworld_2_2 lullaby_2_2 ode_2_2 frere_2_2'.split(' ');
+const ulkeSinir = no => no <= 10 ? 8 : 5;
+function harita(son, ezgi, yaris) {
+  const L = [null]; let e = 0;
+  for (let no = 1; no <= son; no++) { if (no % 5 === 0) { L.push({ no, tur: 'ulke', id: null, ad: `${no / 5}. ülke durağı`, sinir: ulkeSinir(no) }); continue; } if (yaris && no % 5 === 3) { L.push({ no, tur: 'yaris', id: null, ad: `${(no + 2) / 5}. bonus yarış`, sinir: null }); continue; } const b = EZ.get(ezgi[e++]); L.push({ no, tur: 'ezgi', id: b.id, ad: b.ad, tus: b.tus, sinir: 2 }); }
+  return L;
+}
+const HARITA = { 65: harita(65, EZGI.map(b => b.id), false), 70: harita(70, EZGI70, true) };
+const HARITA_AD = { 65: 'Sürüm 1.0', 70: 'Güncelleme' }, haritaNo = surum => /^1\.0(\.|$)/.test(surum) ? 65 : 70;   // sunucudaki kuralla aynı (panel_bolum.sql)
+// tek olayın bölümü: numaraya değil kimliğe bakılır
+const bolum = (id, no) => yarisMi(id) ? { tur: 'yaris', ad: 'Yarış: ' + (ULKE[id.slice(2)]?.[0] || id.slice(2)), sinir: null } : ULKE[id] || (!EZ.has(id) && no > 0 && no % 5 === 0) ? { tur: 'ulke', ad: ULKE[id]?.[0] || id || '?', sinir: no ? ulkeSinir(no) : null } : { tur: 'ezgi', ad: EZ.get(id)?.ad || id || '?', sinir: 2 };
 const URUN = { jeton20: ['20 jeton'], jeton60: ['60 jeton'], jeton150: ['150 jeton'], set_nikaragua: ['Nikaragua seti'], set_ispanya: ['İspanya seti'], set_japonya: ['Japonya seti'], set_birlesikkrallik: ['Birleşik Krallık seti'], set_brezilya: ['Brezilya seti'], set_fransa: ['Fransa seti'], reklamsiz: ['Reklamsız mod'] };
 // telefon uygulamadan Apple'ın iç koduyla gelir; listede olmayan kod olduğu gibi görünür
 const TELAD = { 'iPhone11,2': 'iPhone XS', 'iPhone11,4': 'iPhone XS Max', 'iPhone11,6': 'iPhone XS Max', 'iPhone11,8': 'iPhone XR', 'iPhone12,1': 'iPhone 11', 'iPhone12,3': 'iPhone 11 Pro', 'iPhone12,5': 'iPhone 11 Pro Max', 'iPhone12,8': 'iPhone SE (2. nesil)', 'iPhone13,1': 'iPhone 12 mini', 'iPhone13,2': 'iPhone 12', 'iPhone13,3': 'iPhone 12 Pro', 'iPhone13,4': 'iPhone 12 Pro Max', 'iPhone14,4': 'iPhone 13 mini', 'iPhone14,5': 'iPhone 13', 'iPhone14,2': 'iPhone 13 Pro', 'iPhone14,3': 'iPhone 13 Pro Max', 'iPhone14,6': 'iPhone SE (3. nesil)', 'iPhone14,7': 'iPhone 14', 'iPhone14,8': 'iPhone 14 Plus', 'iPhone15,2': 'iPhone 14 Pro', 'iPhone15,3': 'iPhone 14 Pro Max', 'iPhone15,4': 'iPhone 15', 'iPhone15,5': 'iPhone 15 Plus', 'iPhone16,1': 'iPhone 15 Pro', 'iPhone16,2': 'iPhone 15 Pro Max', 'iPhone17,1': 'iPhone 16 Pro', 'iPhone17,2': 'iPhone 16 Pro Max', 'iPhone17,3': 'iPhone 16', 'iPhone17,4': 'iPhone 16 Plus', 'iPhone17,5': 'iPhone 16e', 'iPhone18,1': 'iPhone 17 Pro', 'iPhone18,2': 'iPhone 17 Pro Max', 'iPhone18,3': 'iPhone 17', 'iPhone18,4': 'iPhone Air' };
-kok.SABIT = { GUN, TR, gunBasi, LEVEL, ULKE, URUN, TELAD };
+kok.SABIT = { GUN, TR, gunBasi, EZ, HARITA, HARITA_AD, haritaNo, bolum, ULKE, URUN, TELAD };
 })(typeof window === 'undefined' ? globalThis : window);

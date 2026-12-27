@@ -4,7 +4,7 @@
    Giriş belgesi yalnız bu sekmenin belleğinde durur (sessionStorage), sekme kapanınca gider. Hiçbir belge ya da şifre konsola yazılmaz. */
 (function (kok) {
 if (kok.top !== kok.self) { document.documentElement.textContent = 'Panel başka bir sayfanın içinde açılmaz.'; throw new Error('cerceve'); }
-const A = kok.AYAR, { GUN, TR, gunBasi, LEVEL, ULKE, URUN, TELAD } = kok.SABIT, YER = 'toekart-panel';
+const A = kok.AYAR, { GUN, TR, gunBasi, HARITA, HARITA_AD, haritaNo, bolum, ULKE, URUN, TELAD } = kok.SABIT, YER = 'toekart-panel';
 
 // ---------------------------------------------------------------- ağ
 class Hata extends Error { constructor(kod, durum) { super(kod); this.kod = kod; this.durum = durum; } }
@@ -64,15 +64,22 @@ const istek = (rapor, gun = null, sis = '', no = null) => [rapor, gun, sis, no];
 async function getir([rapor, gun, sis, no]) {
   if (rapor === 'sikayet') return rpc('panel_sikayet', {});
   if (rapor === 'sira') { try { return await rpc('panel_sira', { p_tablo: gun, p_sistem: sis || null }); } catch (h) { if (h.durum === 404) return null; throw h; } }   // sunucuda daha yoksa ekran bunu yazar
+  if (rapor === 'sirakisi') { try { return await rpc('panel_sira_oyuncu', { p_satir: no }) || { bos: true }; } catch (h) { if (h.durum === 404) return { yok: true }; throw h; } }   // yok: rapor sunucuda daha yüklü değil, bos: böyle bir ad yok
+  if (rapor === 'bolum') { try { return await rpc('panel_bolum', { p_gun: gun, p_sistem: sis || null }); } catch (h) { if (h.durum === 404) return eskiBolum(gun, sis); throw h; } }
   if (rapor === 'toplam') { try { return await rpc('panel_toplam', { p_sistem: sis || null, p_no: no }); } catch (h) { if (h.durum === 404) return null; throw h; } }
   return rpc('panel', { p_rapor: rapor, ...(gun ? { p_gun: gun } : {}), ...(sis ? { p_sistem: sis } : {}), ...(no ? { p_no: no } : {}) });
 }
+// panel_bolum sunucuda daha yoksa: eski raporlar yalnız numarayla toplar, hepsi 1.0 sayılır. karisik: güncellemeyi alan oyuncu var, yani iki sürüm aynı satıra yazılmış olabilir
+async function eskiBolum(gun, sis) {
+  const [L, D, U, Y] = await Promise.all([getir(istek('level', gun, sis)), getir(istek('level_hata', gun, sis)), getir(istek('ulke', gun, sis)), getir(istek('oyuncular', 30, sis))]), h = 65;
+  return { karisik: Y.some(q => haritaNo(q.surum) !== h), harita: L.some(q => q.kisi) ? [{ son: h, kisi: Math.max(...L.map(q => say(q.kisi))) }] : [], yer: L.map(q => ({ ...q, harita: h })), kimlik: U.map(q => ({ ...q, harita: h })), hata: D.map(q => [h, q.no, say(q.hata), say(q.tur)]), giden: L.map(q => ({ harita: h, no: q.no, giden: q.giden, gecip_giden: q.gecip_giden })) };
+}
 const GEREK = {
-  bugun: (s, g) => [istek('bugun', null, s), istek('gunluk', 30, s), istek('level', 7, s), istek('level', 14, s), istek('hata', 7, s), istek('olay', 7, s), istek('son', null, s), istek('baglanti')],
-  level: (s, g) => [istek('level', g, s), istek('level_hata', g, s), istek('ulke', g, s)],
+  bugun: (s, g) => [istek('bugun', null, s), istek('gunluk', 30, s), istek('bolum', 7, s), istek('bolum', 14, s), istek('hata', 7, s), istek('olay', 7, s), istek('son', null, s), istek('baglanti')],
+  level: (s, g) => [istek('bolum', g, s)],
   oyuncu: (s, g, no) => no ? [istek('oyuncular', 30, '', no), istek('oyuncu', null, '', no), istek('toplam', null, '', no)] : [istek('oyuncular', 30, s), istek('toplam', null, s)],
   gelir: (s, g) => [istek('olay', g, s), istek('baglanti')],
-  sira: s => [istek('sira', 'genel', s), istek('sira', 'hafta', s)],
+  sira: (s, g, no) => no ? [istek('sirakisi', null, '', no)] : [istek('sira', 'genel', s), istek('sira', 'hafta', s)],
   hata: (s, g) => [istek('hata', g, s), istek('olay', g, s)],
 };
 const gerekli = (e, s, g, no) => [istek('sikayet'), ...GEREK[e](s, g, no)];   // şikâyet sayısı menüdeki kırmızı sayı için hep gerekir
@@ -87,17 +94,17 @@ const bosalt = () => onbellek.clear();
 
 // ---------------------------------------------------------------- panel.js'in beklediği biçim
 const zaman = t => { const n = Date.parse(t); return Number.isFinite(n) ? n : 0; }, gunden = g => zaman(g + 'T00:00:00+03:00'), say = n => Number(n) || 0;
-const V = kok.VERI = { ornek: false, SIMDI: Date.now(), GUN, TR, gunBasi, LEVEL, ULKE, URUN, TELAD, siralama: [], sikayetler: [], islemler: [], kapali: [] };
+const V = kok.VERI = { ornek: false, SIMDI: Date.now(), GUN, TR, gunBasi, HARITA, HARITA_AD, haritaNo, bolum, ULKE, URUN, TELAD, siralama: [], sikayetler: [], islemler: [], kapali: [] };
 function sikayetKoy(S) {
   V.sikayetler = S.bekleyen.map(q => ({ satir: q.satir, ad: q.ad, durum: q.ad_durum, say: say(q.sikayet), son: zaman(q.son) }));
   V.kapali = S.kapali.map(q => ({ satir: q.satir, ad: q.ad, durum: q.ad_durum })); V.islemler = S.islem.map(q => ({ t: zaman(q.zaman), satir: q.satir, once: q.once, sonra: q.sonra }));
 }
 function olay(x, no) {
-  const lv = x.no ? { no: x.no, id: x.level, tur: x.no % 5 ? 'ezgi' : 'ulke' } : x.level ? { id: x.level, tur: ULKE[x.level] ? 'ulke' : 'ezgi' } : {};
+  const lv = x.no || x.level ? { no: x.no || undefined, id: x.level, tur: bolum(x.level, x.no).tur } : {};
   const ek = { level_end: { success: x.s1, hata: say(x.s2), yildiz: say(x.s3) }, level_birak: { yuzde: say(x.s1), nasil: x.metin }, oyun_hazir: { ms: say(x.s1) }, oturum_bitti: { sn: say(x.s1) }, dukkan_acildi: { nereden: x.metin }, satis_tamam: { urun: x.metin }, esya_alindi: { parca: x.metin, fiyat: x.s1 }, hediye_acildi: { tur: x.metin }, odul_teklifi: { gerek: say(x.s1), yer: x.metin }, odul_izlendi: { tamam: x.s1, acti: x.s2 === 1, yer: x.metin }, siralama_acildi: { sekme: x.metin }, hata: { kod: x.metin }, top_cikti: { parca: x.metin }, deneme_teklifi: { parca: x.metin, kabul: x.s1 } }[x.ad] || {};
   return { t: zaman(x.t), p: no ?? x.kisi, e: x.ad, jeton: x.jeton, tel: x.tel, surum: x.surum, ...lv, ...ek };
 }
-const kisiYap = q => ({ no: q.no, sistem: q.sistem, ev: q.ev, ilk: gunden(q.ilk), son: zaman(q.son), level: say(q.level), gecilen: say(q.gecilen), bitti: q.bitti === true, jeton: q.jeton, parca: q.parca || [], urun: q.urun || [], surum: q.surum, tel: q.tel });
+const kisiYap = q => ({ no: q.no, sistem: q.sistem, ev: q.ev, ilk: gunden(q.ilk), son: zaman(q.son), level: say(q.level), gecilen: say(q.gecilen), bitti: q.bitti === true && say(q.gecilen) >= haritaNo(q.surum), jeton: q.jeton, parca: q.parca || [], urun: q.urun || [], surum: q.surum, tel: q.tel });
 
 const KAYIP = 3, ESIK = 100;
 function kur_(sis) {
@@ -110,10 +117,15 @@ function kur_(sis) {
   // "geçen" burada yalnız kendi geçendir: sunucu yardımla açanları ayrı sayar, ikisini toplamak aynı kişiyi iki kez sayabilir
   const satir = (q, ek, dagilim) => { const b = say(q?.kisi), biten = say(q?.biten), tur = say(q?.basladi), birak = say(q?.birakti) + say(q?.bastan), yarim = Math.max(0, tur - biten - birak), kendi = say(q?.kisi_gecti);
     return { ...ek, bas: b, gec: kendi, kendi, yardim: say(q?.yardim), oran: b ? Math.min(1, kendi / b) : 0, hata: biten ? say(q.hata) / biten : 0, oynanan: tur, biten, birak, bastan: say(q?.bastan), yarim, birakOran: tur ? Math.min(1, (birak + yarim) / tur) : 0, kaldi: say(q?.giden), gecip: say(q?.gecip_giden), kaldiOran: b ? Math.min(1, say(q?.giden) / b) : 0, dagilim: dagilim || {}, yeter: b >= ESIK }; };
-  const leveller = gun => { const M = new Map(al('level', gun, sis).map(q => [q.no, q])), D = new Map(); for (const q of al('level_hata', gun, sis) || []) { if (!D.has(q.no)) D.set(q.no, {}); D.get(q.no)[say(q.hata)] = say(q.tur); } return LEVEL.slice(1).map(l => satir(M.get(l.no), l, D.get(l.no))); };
-  const gidenler = gun => { const L = al('level', gun, sis), t = k => L.reduce((a, q) => a + say(q[k]), 0), a = t('giden'), b = t('gecip_giden'); return { gecemeden: a, gecip: b, toplam: a + b }; };
-  const enCok = (T, n = 5) => T.filter(q => q.yeter && q.kaldi >= 3).sort((a, b) => b.kaldiOran - a.kaldiOran).slice(0, n);
-  const ulkeler = gun => { const M = new Map(al('ulke', gun, sis).map(q => [q.level, q])); return Object.keys(ULKE).map(id => satir(M.get(id), { id, ad: ULKE[id][0] })).sort((a, b) => (b.bas > 0) - (a.bas > 0) || a.oran - b.oran); };
+  // son: hangi harita (65 ya da 70). Numara yalnız kendi haritasında anlamlı
+  const bol = (gun, liste, son) => al('bolum', gun, sis)[liste].filter(q => q.harita === son);
+  const haritalar = gun => al('bolum', gun, sis).harita.map(q => ({ son: q.son, kisi: say(q.kisi) })), karisik = gun => al('bolum', gun, sis).karisik === true;
+  const leveller = (gun, son) => { const M = new Map(bol(gun, 'yer', son).map(q => [q.no, q])), G = new Map(bol(gun, 'giden', son).map(q => [q.no, q])), D = {}; for (const [h, no, hata, tur] of al('bolum', gun, sis).hata) if (h === son) (D[no] ??= {})[hata] = say(tur); return HARITA[son].slice(1).map(l => satir({ ...M.get(l.no), giden: G.get(l.no)?.giden, gecip_giden: G.get(l.no)?.gecip_giden }, l, D[l.no])); };
+  // yarış yolu kesmez: orada bırakan "geçemeden gitti" sayılmaz, ayrı durur
+  const gidenler = (gun, son) => { const c = { gecemeden: 0, gecip: 0, yaris: 0 }; for (const q of bol(gun, 'giden', son)) if (HARITA[son][q.no]?.tur === 'yaris') c.yaris += say(q.giden) + say(q.gecip_giden); else { c.gecemeden += say(q.giden); c.gecip += say(q.gecip_giden); } return { ...c, toplam: c.gecemeden + c.gecip + c.yaris }; };
+  const enCok = (T, n = 5) => T.filter(q => q.tur !== 'yaris' && q.yeter && q.kaldi >= 3).sort((a, b) => b.kaldiOran - a.kaldiOran).slice(0, n);
+  const adla = (gun, son, on) => { const M = new Map(bol(gun, 'kimlik', son).map(q => [q.level, q])); return Object.keys(ULKE).filter(id => son > 65 || id !== 'turkiye').map(id => satir(M.get(on + id), { id: on + id, ad: ULKE[id][0] })).sort((a, b) => (b.bas > 0) - (a.bas > 0) || a.oran - b.oran); };
+  const ulkeler = (gun, son) => adla(gun, son, ''), yarislar = (gun, son) => son > 65 ? adla(gun, son, 'y_') : [];
   const olaySay = gun => { const L = al('olay', gun, sis), f = (ad, d) => L.filter(q => q.ad === ad && (d === undefined || q.deger === d)); return { sayi: (ad, d) => f(ad, d).reduce((a, q) => a + say(q.sayi), 0), kisi: ad => Math.max(0, ...f(ad).map(q => say(q.kisi))), liste: f }; };
   const gelir = gun => { const O = olaySay(gun), urun = Object.entries(URUN).map(([id, [ad]]) => ({ id, ad, fiyat: null, adet: O.sayi('satis_tamam', id), tl: null })), parca = O.liste('esya_alindi').filter(q => q.deger).map(q => ({ ad: q.deger, tur: null, fiyat: null, adet: say(q.sayi) })).sort((x, y) => y.adet - x.adet);
     return { satis: null, reklam: null, oynayan: O.kisi('oyun_hazir'), alan: O.kisi('satis_tamam'), urun: urun.sort((x, y) => y.adet - x.adet), parca, raf: O.kisi('raf_acildi'), kasa: O.kisi('dukkan_acildi'), teklif: O.kisi('odul_teklifi'), izleyen: O.kisi('odul_izlendi'), basladi: O.sayi('odul_izlendi'), tamam: O.sayi('odul_izlendi', '1'), yildiz: O.sayi('yildiz_alindi'), esya: O.sayi('esya_alindi'), gunler: [] }; };
@@ -125,9 +137,11 @@ function kur_(sis) {
     return { toplam: O.sayi('coktu'), surdu: O.sayi('hata'), kisi: O.kisi('coktu'), oynayan: O.kisi('oyun_hazir'), acilis: O.sayi('oyun_hazir'), T, sonlar, sinir: sonlar.length >= 200, gunler: Array.from({ length: gun }, (_, i) => { const x = a + i * GUN; return { a: x, d: K.filter(q => q.t >= x && q.t < x + GUN).length }; }) };
   };
   const sirala = tur => { const L = al('sira', tur, sis); return L && L.map(q => ({ satir: q.satir, ad: q.ad, ev: ulkeKod(q.bak), sistem: q.sistem, level: say(q.level), hata: say(q.hata), perfect: say(q.perfect), hafta: say(q.hafta), durum: q.ad_durum, supheli: q.gizli === true })); };
+  // sıralamadaki tek ad: yalnız sıralamanın kendi kaydı. Oyuncular ekranındaki numaralarla birleştirilmez
+  const siraKisi = satir => { const q = al('sirakisi', null, '', satir); return !q || q.yok || q.bos ? q : { satir: q.satir, ad: q.ad, ev: ulkeKod(q.bak), sistem: q.sistem, durum: q.ad_durum, supheli: q.gizli === true, level: say(q.level), hata: say(q.hata), perfect: say(q.perfect), hafta: say(q.hafta), hiz: q.hiz, katildi: gunden(q.katildi), son: q.son ? gunden(q.son) : 0, bolumler: q.bolum.map(b => ({ id: b.level, hata: say(b.hata), perfect: say(b.perfect), gecti: b.gecti === true, hiz: b.hiz })) }; };
   // null: sunucuda daha yok. M: oyuncu numarası → toplam süre (sn) ve sonuna kadar izlenen reklam
   const toplam = (no = null) => { const j = al('toplam', null, no ? '' : sis, no); return j && { kisi: say(j.toplam.kisi), sure: say(j.toplam.sure_sn), reklam: say(j.toplam.reklam), M: new Map(j.oyuncu.map(q => [q.no, { sure: say(q.sure_sn), reklam: say(q.reklam) }])) }; };
-  return { sis, KAYIP, ESIK, toplam, bugun, ertesiGun, leveller, gidenler, enCok, ulkeler, gelir, hatalar, sirala,
+  return { sis, KAYIP, ESIK, toplam, bugun, ertesiGun, haritalar, karisik, leveller, gidenler, enCok, ulkeler, yarislar, gelir, hatalar, sirala, siraKisi,
     get olaylar() { return al('son', null, sis).map(x => olay(x)).sort((a, b) => a.t - b.t); }, get oyuncular() { return al('oyuncular', 30, sis).map(kisiYap); },
     kisi: no => { const q = (al('oyuncular', 30, '', no) || [])[0]; return q && kisiYap(q); },
     // oturum: her "oyunu açtı" yenisini başlatır
@@ -136,6 +150,6 @@ function kur_(sis) {
 const ulkeKod = b => { const n = Math.floor(say(b) / 4096); if (n < 1 || n > 676) return null; return String.fromCharCode(65 + Math.floor((n - 1) / 26), 65 + (n - 1) % 26); };
 const kurulu = {}; kok.HESAPLA = sis => kurulu[sis] ??= kur_(sis);
 
-async function karar(satir, yeni) { const c = await rpc('panel_karar', { p_satir: satir, p_durum: yeni }); for (const k of [...onbellek.keys()]) if (/^(sikayet|sira)\|/.test(k)) onbellek.delete(k); if (c !== 'tamam') throw new Hata('yok', 0); }
+async function karar(satir, yeni) { const c = await rpc('panel_karar', { p_satir: satir, p_durum: yeni }); for (const k of [...onbellek.keys()]) if (/^(sikayet|sira|sirakisi)\|/.test(k)) onbellek.delete(k); if (c !== 'tamam') throw new Hata('yok', 0); }
 kok.BAGLAN = { durum, gir, kur, kod, cik, hazirMi, hazirla, bosalt, karar, baglanti: () => al('baglanti') || {}, hesapNo: () => o ? ic(o.a).sub || '' : '', yenidenBak: () => { yetkisiz = false; onbellek.clear(); } };
 })(window);
