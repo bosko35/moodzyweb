@@ -64,12 +64,13 @@ const istek = (rapor, gun = null, sis = '', no = null) => [rapor, gun, sis, no];
 async function getir([rapor, gun, sis, no]) {
   if (rapor === 'sikayet') return rpc('panel_sikayet', {});
   if (rapor === 'sira') { try { return await rpc('panel_sira', { p_tablo: gun, p_sistem: sis || null }); } catch (h) { if (h.durum === 404) return null; throw h; } }   // sunucuda daha yoksa ekran bunu yazar
+  if (rapor === 'toplam') { try { return await rpc('panel_toplam', { p_sistem: sis || null, p_no: no }); } catch (h) { if (h.durum === 404) return null; throw h; } }
   return rpc('panel', { p_rapor: rapor, ...(gun ? { p_gun: gun } : {}), ...(sis ? { p_sistem: sis } : {}), ...(no ? { p_no: no } : {}) });
 }
 const GEREK = {
   bugun: (s, g) => [istek('bugun', null, s), istek('gunluk', 30, s), istek('level', 7, s), istek('level', 14, s), istek('hata', 7, s), istek('olay', 7, s), istek('son', null, s), istek('baglanti')],
   level: (s, g) => [istek('level', g, s), istek('level_hata', g, s), istek('ulke', g, s)],
-  oyuncu: (s, g, no) => no ? [istek('oyuncular', 30, '', no), istek('oyuncu', null, '', no)] : [istek('oyuncular', 30, s)],
+  oyuncu: (s, g, no) => no ? [istek('oyuncular', 30, '', no), istek('oyuncu', null, '', no), istek('toplam', null, '', no)] : [istek('oyuncular', 30, s), istek('toplam', null, s)],
   gelir: (s, g) => [istek('olay', g, s), istek('baglanti')],
   sira: s => [istek('sira', 'genel', s), istek('sira', 'hafta', s)],
   hata: (s, g) => [istek('hata', g, s), istek('olay', g, s)],
@@ -124,7 +125,9 @@ function kur_(sis) {
     return { toplam: O.sayi('coktu'), surdu: O.sayi('hata'), kisi: O.kisi('coktu'), oynayan: O.kisi('oyun_hazir'), acilis: O.sayi('oyun_hazir'), T, sonlar, sinir: sonlar.length >= 200, gunler: Array.from({ length: gun }, (_, i) => { const x = a + i * GUN; return { a: x, d: K.filter(q => q.t >= x && q.t < x + GUN).length }; }) };
   };
   const sirala = tur => { const L = al('sira', tur, sis); return L && L.map(q => ({ satir: q.satir, ad: q.ad, ev: ulkeKod(q.bak), sistem: q.sistem, level: say(q.level), hata: say(q.hata), perfect: say(q.perfect), hafta: say(q.hafta), durum: q.ad_durum, supheli: q.gizli === true })); };
-  return { sis, KAYIP, ESIK, bugun, ertesiGun, leveller, gidenler, enCok, ulkeler, gelir, hatalar, sirala,
+  // null: sunucuda daha yok. M: oyuncu numarası → toplam süre (sn) ve sonuna kadar izlenen reklam
+  const toplam = (no = null) => { const j = al('toplam', null, no ? '' : sis, no); return j && { kisi: say(j.toplam.kisi), sure: say(j.toplam.sure_sn), reklam: say(j.toplam.reklam), M: new Map(j.oyuncu.map(q => [q.no, { sure: say(q.sure_sn), reklam: say(q.reklam) }])) }; };
+  return { sis, KAYIP, ESIK, toplam, bugun, ertesiGun, leveller, gidenler, enCok, ulkeler, gelir, hatalar, sirala,
     get olaylar() { return al('son', null, sis).map(x => olay(x)).sort((a, b) => a.t - b.t); }, get oyuncular() { return al('oyuncular', 30, sis).map(kisiYap); },
     kisi: no => { const q = (al('oyuncular', 30, '', no) || [])[0]; return q && kisiYap(q); },
     // oturum: her "oyunu açtı" yenisini başlatır

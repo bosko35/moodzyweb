@@ -100,6 +100,7 @@ th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding
 th button{border:0;background:none;padding:0;color:inherit;font-weight:500}th button:hover{color:var(--yazi)}th[aria-sort] button{color:var(--yazi);font-weight:650}
 tr.basilir{cursor:pointer}tr.basilir:hover td{background:#fafaf8}
 td .ic{border:0;background:none;padding:0;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}
+td .numara{white-space:nowrap}
 td small{display:block;color:var(--soluk);font-size:13px}
 .en{display:inline-block;font-size:12.5px;font-weight:600;border-radius:6px;padding:1px 7px;background:#eee;white-space:nowrap}
 .en.iyi{background:var(--iyi-z);color:var(--iyi)}.en.kotu{background:var(--kotu-z);color:var(--kotu)}
@@ -136,6 +137,7 @@ dialog .kunye{margin-bottom:16px}
 .giris .kare-kod{display:block;margin:0 auto 16px;border:1px solid var(--cizgi);border-radius:10px;background:#fff}
 .disarida .govde{display:block}.disarida .menu{display:none}
 .bos{color:var(--soluk);padding:14px 0}
+@media (max-width:1240px){.orta{display:none}}
 @media (max-width:1060px){.k3{grid-column:span 6}.k4{grid-column:span 6}.k5,.k7,.k8{grid-column:span 12}.k4:nth-child(3){grid-column:span 12}}
 @media (max-width:760px){
  .govde{display:block}
@@ -153,7 +155,7 @@ dialog .kunye{margin-bottom:16px}
  .sayi .deger{font-size:25px}.dev .deger{font-size:50px}
  .k3 .fark{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:13px}.k3 .fark .on{display:none}.k3 .fark .d{min-width:0}
  .gizle{display:none}
- td,th{padding-left:7px;padding-right:7px}th{white-space:normal}
+ td,th{padding-left:7px;padding-right:7px}th,th.sag{white-space:normal}td,th{padding-left:6px;padding-right:6px}
  .gidis button{grid-template-columns:48px minmax(0,1fr) 54px;gap:11px;align-items:start}.gidis .yz{font-size:19px}
  .kisiler{gap:7px 10px}
  .akis.genel li{grid-template-columns:42px 20px minmax(0,1fr)}.akis.genel li>div{grid-column:3}.akis.genel li>a{grid-column:3}
