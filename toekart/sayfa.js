@@ -34,7 +34,7 @@ const EN={y_baslik:n=>`${n} COUNTRIES, <br>ZERO HANDS`,izle:ad=>`Watch ${ad} on 
  ses_kapa:'Sound is on',tam:'PERFECT!',iyi:'NICE!',yanlis:'OTHER FOOT!',sonuc:n=>`${n} OF 10 TOES ON THE BEAT`};
 // ───────── mağaza düğmesi: iPhone App Store'a, Android Google Play'e gider, bilgisayarda ikisi birden görünür.
 // true: oyun o mağazada açıldı, düğme çalışır. false: COMING SOON yazar ve bağlantı olmaz.
-const MAGAZA={ios:false,android:false},MAGAZA_YER={ios:'https://apps.apple.com/app/id6852151631',android:'https://play.google.com/store/apps/details?id=com.moodzy.toekart'};
+const MAGAZA={ios:false,android:true},MAGAZA_YER={ios:'https://apps.apple.com/app/id6852151631',android:'https://play.google.com/store/apps/details?id=com.moodzy.toekart'};
 const CIHAZ=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'ios':/Android/.test(navigator.userAgent)?'android':'';
 for(const[m,en,de,den]of[['ios','the App Store',"App Store'da","App Store'dan"],['android','Google Play',"Google Play'de","Google Play'den"]]){
   const v=MAGAZA[m];EN[`m_${m}_b`]=v?'GET THE GAME':'COMING SOON';TR[`m_${m}_b`]=v?'OYUNU İNDİR':'ÇOK YAKINDA';EN[`m_${m}_k`]=(v?'on ':'to ')+en;TR[`m_${m}_k`]=v?den:de;
@@ -43,7 +43,7 @@ for(const[m,en,de,den]of[['ios','the App Store',"App Store'da","App Store'dan"],
 if(MAGAZA.ios||MAGAZA.android){
   const iki=MAGAZA.ios&&MAGAZA.android,tel=MAGAZA.ios?'iPhone':'Android',obur=MAGAZA.ios?'Android':'iPhone';
   Object.assign(EN,{o_baslik:'THE GAME <br>IS HERE',o_2:iki?'Free on iPhone and Android.':`Free on ${tel}. Coming soon to ${obur}.`,o_serit:'SHOES OFF&ensp;SHOES OFF&ensp;SHOES OFF',o_alt:'A real screen from the game.'});
-  Object.assign(TR,{o_baslik:'OYUN <br>ÇIKTI',o_2:iki?"iPhone'da ve Android'de ücretsiz.":`${MAGAZA.ios?"iPhone'da":"Android'de"} ücretsiz. ${MAGAZA.ios?"Android'e":"iPhone'a"} de yakında geliyor.`,o_serit:'AYAKKABILARI ÇIKAR&ensp;AYAKKABILARI ÇIKAR&ensp;AYAKKABILARI ÇIKAR',o_alt:'Oyundan gerçek bir ekran.'});
+  Object.assign(TR,{o_baslik:'OYUN <br>ÇIKTI',o_2:iki?"iPhone'da ve Android'de ücretsiz.":`${MAGAZA.ios?"iPhone'da":"Android'de"} ücretsiz. ${MAGAZA.ios?"Android'e de":"iPhone'a da"} yakında geliyor.`,o_serit:'AYAKKABILARI ÇIKAR&ensp;AYAKKABILARI ÇIKAR&ensp;AYAKKABILARI ÇIKAR',o_alt:'Oyundan gerçek bir ekran.'});
 }
 let dil='en';
 const LISTE=window.TOEKART?.bolumler||[],YAYIN=LISTE.filter(b=>b.durum==='yayinda'),ENYENI=YAYIN[YAYIN.length-1];
