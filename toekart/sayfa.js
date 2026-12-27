@@ -35,10 +35,16 @@ const EN={y_baslik:n=>`${n} COUNTRIES, <br>ZERO HANDS`,izle:ad=>`Watch ${ad} on 
 // ───────── mağaza düğmesi: iPhone App Store'a, Android Google Play'e gider, bilgisayarda ikisi birden görünür.
 // true: oyun o mağazada açıldı, düğme çalışır. false: COMING SOON yazar ve bağlantı olmaz.
 const MAGAZA={ios:false,android:true},MAGAZA_YER={ios:'https://apps.apple.com/app/id6852151631',android:'https://play.google.com/store/apps/details?id=com.moodzy.toekart'};
+// tek mağaza açıkken onun düğmesi her cihazda ve en başta durur. İkisi de açılınca her telefon yine yalnız kendi mağazasını görür.
+const TEK=MAGAZA.ios!==MAGAZA.android?(MAGAZA.ios?'ios':'android'):'';
 const CIHAZ=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'ios':/Android/.test(navigator.userAgent)?'android':'';
 for(const[m,en,de,den]of[['ios','the App Store',"App Store'da","App Store'dan"],['android','Google Play',"Google Play'de","Google Play'den"]]){
   const v=MAGAZA[m];EN[`m_${m}_b`]=v?'GET THE GAME':'COMING SOON';TR[`m_${m}_b`]=v?'OYUNU İNDİR':'ÇOK YAKINDA';EN[`m_${m}_k`]=(v?'on ':'to ')+en;TR[`m_${m}_k`]=v?den:de;
-  for(const a of document.querySelectorAll(`.magaza[data-m=${m}]`)){a.hidden=!!CIHAZ&&CIHAZ!==m;if(v){a.href=MAGAZA_YER[m];if(!CIHAZ){a.target='_blank';a.rel='noopener'}}}
+  for(const a of document.querySelectorAll(`.magaza[data-m=${m}]`)){a.hidden=!!CIHAZ&&CIHAZ!==m&&m!==TEK;if(v){a.href=MAGAZA_YER[m];if(!CIHAZ){a.target='_blank';a.rel='noopener'}}}
+}
+if(TEK){
+  for(const k of document.querySelectorAll('.magazalar'))k.prepend(k.querySelector(`[data-m=${TEK}]`));
+  const sol=document.querySelector('.yan.sol .magaza'),sag=document.querySelector('.yan.sag .magaza');if(sol.dataset.m!==TEK){const y=sag.nextSibling;sol.before(sag);y.before(sol)}
 }
 if(MAGAZA.ios||MAGAZA.android){
   const iki=MAGAZA.ios&&MAGAZA.android,tel=MAGAZA.ios?'iPhone':'Android',obur=MAGAZA.ios?'Android':'iPhone';

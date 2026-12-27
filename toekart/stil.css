@@ -413,9 +413,13 @@ h2{font-size:clamp(50px,7.300vw,118px)}
 .magaza:not([href]){background:var(--krem);color:var(--murekkep);box-shadow:none;cursor:default}
 .magaza::before{display:none}.magaza:not([href]):hover{filter:none}.magaza:not([href]):active{transform:none}
 .magazalar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.magazalar.ilkm{margin-top:10px;pointer-events:auto}.magazalar.alt2{margin-top:26px}
+.magazalar.ilkm{margin-top:10px;pointer-events:auto;flex-direction:column;align-items:center;gap:6px}.magazalar.alt2{margin-top:26px}
 .bitti .magazalar.ilkm,.panik .magazalar.ilkm{display:none}
 @media(max-width:899px),(max-height:500px){.magazalar.ilkm .magaza{min-height:60px;padding:6px 30px 8px}.magazalar.ilkm b{font-size:27px}.magazalar.ilkm small{font-size:14.500px}}
 @media(max-width:899px) and (max-height:600px),(max-height:500px){.magazalar.ilkm .magaza{min-height:48px;padding:4px 20px 5px}.magazalar.ilkm b{font-size:21px}.magazalar.ilkm small{font-size:13px}}
 @media(min-width:900px) and (min-height:501px){.magazalar.ilkm{display:none}.magazalar.alt2{justify-content:flex-start}}
-@media(max-height:500px) and (orientation:landscape){.magazalar.ilkm{justify-content:flex-start}}
+@media(max-height:500px) and (orientation:landscape){.magazalar.ilkm{align-items:flex-start}}
+/* tek mağaza açıkken öbürü ince bir satır olur */
+.magazalar.ilkm .magaza[href]+.magaza:not([href]){flex-direction:row;align-items:baseline;gap:5px;min-height:0;padding:4px 14px 5px;border-width:2px}
+.magazalar.ilkm .magaza[href]+.magaza:not([href]) b{font-size:15px}.magazalar.ilkm .magaza[href]+.magaza:not([href]) small{font-size:13px}
+@media(max-height:500px){.magazalar.ilkm .magaza[href]+.magaza:not([href]){display:none}}
