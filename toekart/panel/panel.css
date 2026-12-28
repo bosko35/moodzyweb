@@ -71,7 +71,7 @@ main{padding:24px 24px 64px;min-width:0}
 .not svg{width:20px;height:20px;margin-top:1px}
 /* grafik */
 .grafik{position:relative;touch-action:pan-y}
-.grafik svg{display:block;width:100%;overflow:visible}
+.grafik svg{display:block;width:100%;overflow:visible}.grafik svg.fare{outline:none}
 .grafik text{fill:var(--soluk);font-size:12px;font-variant-numeric:tabular-nums}
 .grafik .vurgulu{fill:var(--yazi);font-weight:600}
 .grafik .kare{stroke:var(--cizgi);stroke-width:1}.grafik .tabani{stroke:var(--taban);stroke-width:1}
