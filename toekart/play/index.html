@@ -27,7 +27,7 @@ a{color:inherit}
 .yol{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
 .logo{position:relative;width:min(48vw,250px,30vh);height:auto;flex:none}
 h1{position:relative;font:italic 900 clamp(29px,9.2vw,50px)/.95 var(--b);text-align:center;text-transform:uppercase;letter-spacing:-.01em;-webkit-text-stroke:7px var(--m);paint-order:stroke fill;filter:drop-shadow(0 3px 0 var(--m))}
-h1 span{display:block}h1 span+span{color:var(--s)}
+h1 span{display:block;width:max-content;margin:auto}h1 span+span{color:var(--s)}
 .sahne{position:relative;flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center;margin-bottom:0}
 .ada{position:absolute;width:min(40vw,230px);height:auto}.ada.a{clip-path:polygon(25% 0,100% 0,100% 100%,0 100%,0 48%,25% 48%)}.ada.b{clip-path:polygon(15% 0,100% 0,100% 100%,0 100%,0 62%,15% 62%)}
 .ada.a{left:calc(50% - 50vw - 34px);top:6%}.ada.b{right:calc(50% - 50vw - 40px);top:38%}
@@ -45,6 +45,12 @@ h1 span{display:block}h1 span+span{color:var(--s)}
 .gp small,.as small{display:block;font:700 13px/1.25 system-ui,-apple-system,Roboto,sans-serif}
 .as{min-height:46px;border:2px dashed #ffffff8c;color:#fff}
 .as b{font-size:20px;color:var(--s)}.as span{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:center}
+.as>span{flex-wrap:nowrap;white-space:nowrap}h2,.icerik>p,footer p{text-wrap:balance}
+:lang(ja),:lang(ko){--b:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+:lang(ja){word-break:auto-phrase}
+:is(:lang(ja),:lang(ko)):is(h1,h2,b){font-style:normal;letter-spacing:0;line-height:1.12}:is(:lang(ja),:lang(ko)) .gp b{font-style:italic;font-family:"Avenir Next Condensed","Roboto Condensed",sans-serif-condensed,sans-serif}
+h1:is(:lang(ja),:lang(ko)){font-size:clamp(25px,8vw,44px)}
+:is(:lang(ja),:lang(ko)) .as small{order:-1}
 .takip{display:none;font-size:15px;padding:6px 10px}
 .ios .as{order:-1;min-height:58px;border-style:solid;border-color:var(--s)}.ios .as b{font-size:25px}.ios .takip{display:block;order:0}.ios .ilk{--al:178px}.ios footer{padding-bottom:216px}
 .ios .gp{order:1;min-height:48px;background:none;border:2px solid #ffffff59;box-shadow:none}.ios .gp svg{width:17px}.ios .gp b{font-size:19px}
@@ -60,7 +66,7 @@ footer{background:var(--k);color:#3a4260;text-align:center;font-size:14px;paddin
 footer nav{display:flex;flex-wrap:wrap;justify-content:center}
 footer a{padding:12px 11px}
 @media(max-height:620px){.ilk{--al:122px;min-height:350px}h1{font-size:clamp(25px,7.6vw,36px);-webkit-text-stroke-width:6px}.logo{width:min(44vw,170px)}.gp{min-height:56px}.al{padding-top:11px;gap:6px}.as{min-height:40px}}
-@media(min-width:760px){.ilk{--al:94px}.al{flex-direction:row;justify-content:center;gap:16px;padding:16px}.gp,.as{width:340px}.as{min-height:62px}.ada{width:270px}.ada.a{left:6%}.ada.b{right:6%}h1 span{display:inline}h1{font-size:52px}}
+@media(min-width:760px){.ilk{--al:94px}.al{flex-direction:row;justify-content:center;gap:16px;padding:16px}.gp,.as{width:340px}.as{min-height:62px}.ada{width:270px}.ada.a{left:6%}.ada.b{right:6%}h1 span{display:inline;width:auto}h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script data-goatcounter="https://toekart.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
@@ -74,7 +80,7 @@ footer a{padding:12px 11px}
   <h1><span data-t="h1a">Drive the world</span> <span data-t="h1b">with your feet</span></h1>
   <div class="sahne">
     <img class="ada a" src="/toekart/play/japan.webp" alt=""><img class="ada b" src="/toekart/play/italy.webp" alt="">
-    <div class="tel"><video src="/toekart/play/play.mp4" poster="/toekart/play/play.webp" autoplay muted loop playsinline preload="auto" aria-label="Toe Kart gameplay"></video><span class="hiz">2×</span></div>
+    <div class="tel"><video src="/toekart/play/play.mp4" poster="/toekart/play/play.webp" autoplay muted loop playsinline preload="auto" aria-label="Toe Kart gameplay" data-a="vid"></video><span class="hiz">2×</span></div>
   </div>
 </section>
 <div class="al" id="al">
@@ -83,23 +89,33 @@ footer a{padding:12px 11px}
   <a class="takip" id="takip" href="https://www.instagram.com/toekart/" data-t="tk">Follow @toekart for the iPhone date</a>
 </div>
 <section class="icerik">
-  <h2 data-t="h2">14 countries. 70 levels. Zero shoes.</h2>
+  <h2 data-t="h2">14&nbsp;countries. 70&nbsp;levels. Zero shoes.</h2>
   <p data-t="p">Tap left, tap right, stay on the beat. Mozart is a cow and the gas pedal is a mushroom.</p>
-  <div class="serit" tabindex="0" aria-label="Screens from the game">
-    <img src="/toekart/play/s1.webp" width="560" height="996" loading="lazy" alt="Fourteen cars, zero shoes: a race in Japan">
-    <img src="/toekart/play/s2.webp" width="560" height="996" loading="lazy" alt="Play Mozart with your feet">
-    <img src="/toekart/play/s3.webp" width="560" height="996" loading="lazy" alt="The gas pedal is a mushroom: France">
-    <img src="/toekart/play/s4.webp" width="560" height="996" loading="lazy" alt="Kick open a shoe box and win a gift">
+  <div class="serit" tabindex="0" aria-label="Screens from the game" data-a="scr">
+    <img src="/toekart/play/s1.webp" width="560" height="996" loading="lazy" alt="Fourteen cars, zero shoes: a race in Japan" data-a="a1">
+    <img src="/toekart/play/s2.webp" width="560" height="996" loading="lazy" alt="Play Mozart with your feet" data-a="a2">
+    <img src="/toekart/play/s3.webp" width="560" height="996" loading="lazy" alt="The gas pedal is a mushroom: France" data-a="a3">
+    <img src="/toekart/play/s4.webp" width="560" height="996" loading="lazy" alt="Kick open a shoe box and win a gift" data-a="a4">
   </div>
 </section>
 </main>
 <footer><p data-t="f">Free to download. Contains ads and in-app purchases. Just a game, never while driving.</p>
 <nav><a href="/toekart/" data-t="n1">Toe Kart</a><a href="/toekart/privacy/" data-t="n2">Privacy</a><a href="/toekart/terms/" data-t="n3">Terms</a><a href="/toekart/support/" data-t="n4">Support</a></nav></footer>
 <script>{
-const TR={h1a:'Dünyayı',h1b:'ayaklarınla gez',gpk:'Hemen indir',asb:'Çok yakında',ask:'App Store’da',tk:'iPhone tarihi için @toekart’ı takip et',h2:'14 ülke. 70 level. Sıfır ayakkabı.',p:'Sola bas, sağa bas, ritmi kaçırma. Mozart bir inek, gaz pedalı bir mantar.',f:'İndirmesi ücretsiz. Reklam ve uygulama içi satın alma içerir. Yalnızca oyun, araba kullanırken oynanmaz.',n2:'Gizlilik',n3:'Şartlar',n4:'Destek'};
-const Q=new URLSearchParams(location.search),dil=Q.get('lang')||navigator.language||'en';
-if(/^tr/i.test(dil)){document.documentElement.lang='tr';for(const e of document.querySelectorAll('[data-t]'))if(TR[e.dataset.t])e.textContent=TR[e.dataset.t]}
-if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.documentElement.classList.add('ios');
+/*DIL-BAS*/const DIL={"tr":{"title":"Toe Kart’ı indir","desc":"Toe Kart: ayaklarla oynanan ritimli araba oyunu. Google Play’de çıktı, yakında App Store’da.","h1a":"Dünyayı","h1b":"ayaklarınla gez","gpk":"Hemen indir","asb":"Çok yakında","ask":"App Store’da","tk":"iPhone tarihi için @toekart’ı takip et","h2":"14 ülke. 70 level. Sıfır ayakkabı.","p":"Sola bas, sağa bas, ritmi kaçırma. Mozart bir inek, gaz pedalı bir mantar.","f":"İndirmesi ücretsiz. Reklam ve uygulama içi satın alma içerir. Sadece oyun. Araç kullanırken oynama.","n2":"Gizlilik","n3":"Şartlar","n4":"Destek","vid":"Toe Kart oynanışı","scr":"Oyundan ekranlar","a1":"İki başparmak, tek ritim: Nikaragua","a2":"Ayaklarınla Mozart çal","a3":"Gaz pedalı bir mantar: Fransa","a4":"Ayakkabı kutusunu tekmele, hediyeni al"},"de":{"title":"Toe Kart holen","desc":"Toe Kart: ein Rhythmus-Fahrspiel, das du mit zwei Füßen spielst. Jetzt bei Google Play, demnächst im App Store.","h1a":"Fahr um die Welt","h1b":"mit den Füßen","gpk":"Jetzt bei","asb":"Demnächst","ask":"im App Store","tk":"iPhone-Termin? Folge @toekart","h2":"14 Länder. 70 Level. Null Schuhe.","p":"Tipp links, tipp rechts, bleib im Takt. Mozart ist eine Kuh und das Gaspedal ist ein Pilz.","f":"Kostenloser Download. Enthält Werbung und In-App-Käufe. Nur ein Spiel, nie am Steuer.","n2":"Datenschutz","n3":"Nutzungsbedingungen","n4":"Hilfe","vid":"Toe Kart im Spiel","scr":"Bilder aus dem Spiel","a1":"Vierzehn Autos, null Schuhe: ein Rennen in Japan","a2":"Spiel Mozart mit den Füßen","a3":"Das Gaspedal ist ein Pilz: Frankreich","a4":"Tritt einen Schuhkarton auf und gewinn ein Geschenk"},"es":{"title":"Descarga Toe Kart","desc":"Toe Kart: un juego de conducción y ritmo que se juega con los pies. Ya disponible en Google Play, muy pronto en App Store.","h1a":"Recorre el mundo","h1b":"con los pies","gpk":"Disponible en","asb":"Muy pronto","ask":"en App Store","tk":"Sigue a @toekart: fecha para iPhone","h2":"14 países. 70 niveles. Cero zapatos.","p":"Toca izquierda, toca derecha, no pierdas el ritmo. Mozart es una vaca y el acelerador es un champiñón.","f":"Descarga gratis. Contiene anuncios y compras dentro de la app. Solo es un juego, nunca al volante.","n2":"Privacidad","n3":"Términos","n4":"Ayuda","vid":"Toe Kart en acción","scr":"Pantallas del juego","a1":"Catorce autos, cero zapatos: una carrera en Japón","a2":"Toca Mozart con los pies","a3":"El acelerador es un champiñón: Francia","a4":"Abre una caja de zapatos de una patada y gana un regalo"},"fr":{"title":"Télécharge Toe Kart","desc":"Toe Kart : un jeu de conduite et de rythme qui se joue avec les pieds. Disponible sur Google Play, bientôt sur l’App Store.","h1a":"Parcours le monde","h1b":"avec tes pieds","gpk":"Disponible sur","asb":"Bientôt","ask":"sur l’App Store","tk":"Date iPhone : suis @toekart","h2":"14 pays. 70 niveaux. Zéro chaussure.","p":"Tape à gauche, tape à droite, reste dans le rythme. Mozart est une vache et l’accélérateur est un champignon.","f":"Téléchargement gratuit. Contient des pubs et des achats intégrés. Ce n’est qu’un jeu, jamais au volant.","n2":"Confidentialité","n3":"Conditions","n4":"Aide","vid":"Toe Kart en jeu","scr":"Images du jeu","a1":"Quatorze voitures, zéro chaussure : une course au Japon","a2":"Joue du Mozart avec tes pieds","a3":"L’accélérateur est un champignon : la France","a4":"Ouvre une boîte à chaussures d’un coup de pied et gagne un cadeau"},"it":{"title":"Scarica Toe Kart","desc":"Toe Kart: un gioco di guida a ritmo che si gioca con i piedi. Già su Google Play, presto su App Store.","h1a":"Gira il mondo","h1b":"con i piedi","gpk":"Disponibile su","asb":"Presto","ask":"su App Store","tk":"Segui @toekart per la data su iPhone","h2":"14 Paesi. 70 livelli. Zero scarpe.","p":"Tocca a sinistra, tocca a destra, resta a tempo. Mozart è una mucca e l’acceleratore è un fungo.","f":"Download gratuito. Contiene pubblicità e acquisti in-app. È solo un gioco, mai alla guida.","n2":"Privacy","n3":"Termini","n4":"Assistenza","vid":"Toe Kart in azione","scr":"Schermate del gioco","a1":"Quattordici auto, zero scarpe: una gara in Giappone","a2":"Suona Mozart con i piedi","a3":"L’acceleratore è un fungo: Francia","a4":"Apri una scatola di scarpe con un calcio e vinci un regalo"},"pt":{"title":"Baixe Toe Kart","desc":"Toe Kart: um jogo de direção e ritmo que se joga com os pés. Já disponível no Google Play, em breve na App Store.","h1a":"Dirija pelo mundo","h1b":"com os pés","gpk":"Disponível no","asb":"Em breve","ask":"na App Store","tk":"Siga @toekart: data para iPhone","h2":"14 países. 70 fases. Zero sapatos.","p":"Toque na esquerda, toque na direita, fique no ritmo. Mozart é uma vaca e o acelerador é um cogumelo.","f":"Download grátis. Contém anúncios e compras no app. É só um jogo, nunca ao volante.","n2":"Privacidade","n3":"Termos","n4":"Suporte","vid":"Toe Kart em ação","scr":"Telas do jogo","a1":"Quatorze carros, zero sapatos: uma corrida no Japão","a2":"Toque Mozart com os pés","a3":"O acelerador é um cogumelo: França","a4":"Abra uma caixa de sapatos com um chute e ganhe um presente"},"id":{"title":"Unduh Toe Kart","desc":"Toe Kart: game mengemudi berirama yang dimainkan dengan kaki. Sudah ada di Google Play, segera hadir di App Store.","h1a":"Keliling dunia","h1b":"dengan kakimu","gpk":"Unduh di","asb":"Segera hadir","ask":"di App Store","tk":"Ikuti @toekart untuk tanggal rilis iPhone","h2":"14 negara. 70 level. Nol sepatu.","p":"Ketuk kiri, ketuk kanan, ikuti ketukan. Mozart itu sapi dan pedal gasnya jamur.","f":"Gratis diunduh. Berisi iklan dan pembelian dalam aplikasi. Cuma game, jangan saat nyetir.","n2":"Privasi","n3":"Ketentuan","n4":"Bantuan","vid":"Permainan Toe Kart","scr":"Gambar dari game","a1":"Empat belas mobil, nol sepatu: balapan di Jepang","a2":"Mainkan Mozart dengan kakimu","a3":"Pedal gasnya jamur: Prancis","a4":"Tendang kotak sepatu sampai terbuka dan dapatkan hadiah"},"ja":{"title":"Toe Kartをダウンロード","desc":"Toe Kart：両足で遊ぶリズムドライブゲーム。Google Playで配信中、App Storeでは近日公開。","h1a":"足で世界を","h1b":"ドライブ","gpk":"ダウンロードは","asb":"近日公開","ask":"App Storeで","tk":"iPhone版の配信日は@toekartで","h2":"14の国。70レベル。くつは0足。","p":"左をタップ、右をタップ、リズムにのろう。モーツァルトは牛で、アクセルはキノコ。","f":"ダウンロード無料。広告とアプリ内課金があります。これはゲームです。運転中は絶対にダメ。","n2":"プライバシー","n3":"利用規約","n4":"サポート","vid":"Toe Kartのプレイ動画","scr":"ゲームの画面","a1":"車は14台、くつは0足：日本でのレース","a2":"足でモーツァルトをひこう","a3":"アクセルはキノコ：フランス","a4":"くつの箱をキックで開けて、プレゼントをもらおう"},"ko":{"title":"Toe Kart 다운로드","desc":"Toe Kart: 두 발로 하는 리듬 운전 게임. Google Play에서 출시, App Store에는 곧 나와요.","h1a":"발로 세계를","h1b":"달리자","gpk":"다운로드","asb":"곧 나와요","ask":"App Store에","tk":"iPhone 출시일은 @toekart에서","h2":"14개 나라. 70개 레벨. 신발은 0켤레.","p":"왼쪽 탭, 오른쪽 탭, 박자를 맞춰 봐요. 모차르트는 소, 액셀은 버섯이에요.","f":"무료 다운로드. 광고와 앱 내 구매가 있어요. 게임일 뿐, 운전 중엔 절대 금지.","n2":"개인정보","n3":"이용약관","n4":"지원","vid":"Toe Kart 플레이 영상","scr":"게임 화면","a1":"자동차 14대, 신발은 0켤레: 일본에서 열린 레이스","a2":"발로 모차르트를 연주해요","a3":"액셀은 버섯: 프랑스","a4":"신발 상자를 발로 차서 열고 선물을 받아요"}};/*DIL-SON*/   // kur.py doldurur: metin-en-tr.json ve ceviri.json
+const Q=new URLSearchParams(location.search),K=document.documentElement;
+// ?lang=xx, yoksa telefonun dilleri sırayla, yoksa İngilizce. Eski Android Endonezceye "in" der
+const kisa=q=>String(q||'').toLowerCase().split(/[-_]/)[0].replace(/^in$/,'id'),var_=q=>q==='en'||Object.hasOwn(DIL,q);
+const L=[Q.get('lang'),...(navigator.languages||[navigator.language])].map(kisa).find(var_)||'en',D=DIL[L]||{};
+K.lang=L;
+if(L!=='en'){for(const e of document.querySelectorAll('[data-t]'))if(D[e.dataset.t])e.textContent=D[e.dataset.t];
+for(const e of document.querySelectorAll('[data-a]'))if(D[e.dataset.a])e.setAttribute(e.tagName==='IMG'?'alt':'aria-label',D[e.dataset.a]);
+if(D.title)document.title=D.title;if(D.desc)document.querySelector('meta[name=description]').content=D.desc}
+if(L==='tr')for(const e of document.querySelectorAll('.serit img'))e.src=e.src.replace('.webp','-tr.webp');
+// uzun dilde başlık ve düğme yazısı satır kırmaz, sığana kadar küçülür
+const sigdir=()=>{for(const [e,pay] of [[document.querySelector('h1'),30],[document.querySelector('.as>span'),0]]){e.style.fontSize='';e.style.zoom='';const en=pay?innerWidth-pay:e.parentElement.clientWidth-22,w=Math.max(...[...(pay?e.children:[e])].map(q=>q.scrollWidth));if(pay&&innerWidth<760&&w>en)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*en/w+'px';if(!pay&&w>en)e.style.zoom=en/w}};
+sigdir();addEventListener('resize',sigdir);document.fonts?.ready.then(sigdir);
+if(/iPhone|iPad|iPod/.test(navigator.userAgent))K.classList.add('ios');
 // reklamın etiketi Google Play'e taşınır: Play Console hangi reklamdan kaç kurulum geldiğini böyle ayırır
 const temiz=(k,v)=>(Q.get(k)||v).replace(/[^A-Za-z0-9_.-]/g,'').slice(0,60)||v;
 const ref=new URLSearchParams({utm_source:temiz('utm_source','instagram'),utm_medium:temiz('utm_medium','landing'),utm_campaign:temiz('utm_campaign','play-page')});
