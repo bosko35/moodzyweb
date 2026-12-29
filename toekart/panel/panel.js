@@ -125,12 +125,23 @@ const gelirGrafik = (sinif, ad, alt, G, SAT = '#6a4ce2', REK = '#00b894') => !G.
 
 // Oyunu ilk kez açan telefon: RevenueCat sayar, sunucu 15 dakikada bir okur (panel_acilis). Öbür sayılarla oran kurulmaz: aynı telefon olduğu bilinemez.
 const SORUN = { anahtar_yok: 'okuma anahtarı daha konmadı', bicim: 'RevenueCat’in cevabı değişmiş', ag: 'RevenueCat’e ulaşılamadı', http_401: 'anahtar kabul edilmedi', http_403: 'anahtarın izni yetmiyor', http_429: 'RevenueCat çok istek olduğunu söyledi' };
+// RevenueCat ülke adını İngilizce verir: bayrak ve Türkçe ad için koda çevrilir. Tanınmayan ad olduğu gibi yazılır
+const ULKEKOD = (() => { const M = new Map([['Türkiye', 'TR'], ['Czechia', 'CZ'], ['Russian Federation', 'RU'], ["Côte d'Ivoire", 'CI'], ['Hong Kong', 'HK'], ['Macao', 'MO'], ['Myanmar', 'MM'], ['Palestine, State of', 'PS'], ['Congo, The Democratic Republic of the', 'CD'], ['Congo', 'CG'], ['Bosnia and Herzegovina', 'BA'], ['Trinidad and Tobago', 'TT']]); try { const D = new Intl.DisplayNames(['en'], { type: 'region' }); for (let i = 0; i < 676; i++) { const k = String.fromCharCode(65 + Math.floor(i / 26), 65 + i % 26), a = D.of(k); if (a && a !== k && !M.has(a)) M.set(a, k); } } catch { /* eski tarayıcı: adlar İngilizce kalır */ } return M; })();
+const ulkeYaz = a => a === 'Diğer' || a === 'Unknown' ? 'Bilinmiyor' : ULKEKOD.has(a) ? ev(ULKEKOD.get(a)) : a;
+function ulkeler_(L) {
+  const U = H.acilisUlke?.(); if (!U || !U.okundu) return null;
+  const sis = L.map(q => q.sistem), M = new Map(); for (const q of U.satir) if (sis.includes(q.sistem)) { const t = M.get(q.ulke) || M.set(q.ulke, { bugun: 0, toplam: 0 }).get(q.ulke); t[q.sistem] = q.toplam; t.bugun += q.bugun; t.toplam += q.toplam; }
+  const mg = L.filter(q => q.magaza).map(q => q.sistem), M_ = q => mg.reduce((n, k) => n + (q[k] || 0), 0), T = [...M].sort((a, b) => M_(b[1]) - M_(a[1]) || b[1].toplam - a[1].toplam);   // önce mağazadan gelenler if (!T.length) return null;
+  return [tablo([{ ad: 'Hangi ülkeden' }, { ad: 'Bugün', sag: 1 }, ...sis.map(s => ({ ad: MAGAZA[s].ad, sag: 1 }))], T.slice(0, 12).map(([a, q]) => [ulkeYaz(a), q.bugun ? h('b', {}, '+' + S(q.bugun)) : '–', ...sis.map(s => q[s] ? S(q[s]) : '–')])),
+    h('p', { class: 'alt', stil: { margin: '10px 0 18px' } }, (T.length > 12 ? `${T.length - 12} ülke daha var, ilk 12’si yazıldı. ` : '') + 'Ülke, telefonun internete bağlandığı yerdir. Oyuncunun oyunda seçtiği ülke değildir.')];
+}
 function acilislar() {
   const D = H.acilis(), baslik = 'Oyunu ilk kez açan telefon'; if (!D || !D.okundu) return kart('k7', baslik, null, h('p', { class: 'bos' }, 'Bu sayı daha bağlı değil. Bağlanınca oyunu indirip açan herkes, hiçbir soruya cevap vermese de burada kendiliğinden sayılacak.' + (D?.sorun ? ` (${SORUN[D.sorun] || D.sorun})` : '')));
-  const L = D.satir.filter(q => !H.sis || q.sistem === H.sis), top = k => L.reduce((a, q) => a + q[k], 0), eski = SIMDI - D.okundu > 3 * 36e5, dn = L.filter(q => !q.magaza && q.deneme);
-  return h('section', { class: 'kart sayi dev k7' }, h('div', { class: 'ad' }, 'Bugün oyunu ilk kez açan telefon'), h('div', { class: 'deger' }, S(top('bugun'))),
+  const L = D.satir.filter(q => !H.sis || q.sistem === H.sis), top = k => L.reduce((a, q) => a + q[k], 0), eski = SIMDI - D.okundu > 3 * 36e5, dn = L.filter(q => !q.magaza && q.deneme), magazali = L.filter(q => q.magaza);
+  return h('section', { class: 'kart sayi dev k7' }, h('div', { class: 'ad' }, magazali.length ? 'Mağazadan indirip oyunu açan telefon, bugüne kadar' : 'Deneme sürümünü açan telefon, bugüne kadar'), h('div', { class: 'deger' }, S(magazali.length ? magazali.reduce((a, q) => a + q.toplam, 0) : top('deneme'))),
     tablo([{ ad: 'Telefon' }, { ad: 'Bugün', sag: 1 }, { ad: 'Dün', sag: 1 }, { ad: 'Toplam', sag: 1 }], L.map(q => [h('span', {}, MAGAZA[q.sistem].ad, h('small', {}, q.magaza ? `${gunA(gunT(q.magaza))} gününden beri` : 'mağazada açılmadı, deneme')), h('b', {}, S(q.bugun)), S(q.dun), h('b', {}, S(q.magaza ? q.toplam : q.deneme))])),
     h('p', { class: 'alt', stil: { margin: '14px 0 18px' } }, 'Oyunu indirip açan herkes kendiliğinden sayılır, hiçbir soruya cevap vermesi gerekmez.', L.some(q => q.sistem === 'android') && ' Android’de 1.2 sürümüyle başladı: eski sürümü açan, güncelleyip açınca sayılır.', dn.length > 0 && ' iPhone sayısının içinde bizim denemelerimiz de var.'),
+    ulkeler_(L),
     tablo([{ ad: 'Ayrı sayılanlar' }, { ad: 'Level geçti', sag: 1 }, { ad: '“Yes” dedi', sag: 1 }], L.map(q => [MAGAZA[q.sistem].ad, h('span', {}, 'en az ' + S(q.gecen)), S(q.izin)])),
     h('p', { class: 'alt', stil: { marginTop: '14px' } }, '“Yes” dedi: nasıl oynadığını bize göndermeyi kabul etti. Bu iki sayı başka yerden gelir; hangi telefon olduğu bilinmediği için yukarıdakinden çıkarılmaz.'),
     h('p', { class: eski ? 'hata' : 'alt', stil: { marginTop: '10px' } }, `Son okuma: ${neZaman(D.okundu)}.` + (D.sorun ? ` Son deneme olmadı: ${SORUN[D.sorun] || D.sorun}.` : eski ? ' Saatlerdir yenilenmedi, sayı eski olabilir.' : '') + ' Yeni açılış 1-2 saat geç görünebilir. Gün 03.00’te başlar. Silip yeniden kuran iki kez sayılır.'));
