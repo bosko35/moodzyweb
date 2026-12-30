@@ -141,6 +141,7 @@ dialog .kunye{margin-bottom:16px}
 .disarida .govde{display:block}.disarida .menu{display:none}
 .bos{color:var(--soluk);padding:14px 0}
 @media (max-width:1240px){.orta{display:none}}
+.rs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin:4px 0 18px}.rs span{display:block;font-size:14px}.rs b{display:block;font-size:34px;font-weight:650;line-height:1.15;letter-spacing:-.015em}.rs small{color:var(--soluk,#6b6b66);font-size:13px}.rsiki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:18px}
 @media (max-width:1060px){.k3{grid-column:span 6}.k4{grid-column:span 6}.k5,.k7,.k8{grid-column:span 12}.k4:nth-child(3){grid-column:span 12}}
 @media (max-width:760px){
  .govde{display:block}
@@ -165,3 +166,5 @@ dialog .kunye{margin-bottom:16px}
  .suz input{max-width:none;flex-basis:100%}.suz select{flex:1 1 0}
 }
 @media (prefers-reduced-motion:no-preference){.tus,.menu a{transition:background .12s}}
+
+@media (max-width:700px){.rs{grid-template-columns:repeat(2,minmax(0,1fr))}.rsiki{grid-template-columns:minmax(0,1fr)}.rs b{font-size:28px}}

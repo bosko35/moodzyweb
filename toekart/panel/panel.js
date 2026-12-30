@@ -112,6 +112,7 @@ function bugun() {
         h('li', {}, h('a', { href: '#sira' }, simge('sira'), h('div', {}, h('b', {}, sikayet.length ? `${sikayet.length} ad senin kararını bekliyor` : 'Bekleyen şikâyet yok'), h('span', {}, 'Sıralamada şikâyet edilen adlar.')), h('i', { class: 'ok' }, '›'))),
         h('li', {}, h('a', { href: '#oyuncu' }, simge('oyuncu'), h('div', {}, h('b', {}, E.yeni >= 10 ? `Dün başlayanların ${YZ(E.donen / E.yeni)} kadarı bugün döndü` : E.yeni ? `Dün başlayan ${E.yeni} kişiden ${E.donen} kişi bugün döndü` : 'Dün yeni oyuncu yoktu'), h('span', {}, E.yeni ? `Dün ${E.yeni} kişi ilk kez oynadı, bu saate kadar ${E.donen} kişi geri geldi.` : 'Dün ilk kez oynayan olunca, bugün kaçının döndüğü burada yazar.')), h('i', { class: 'ok' }, '›'))),
         h('li', {}, h('a', { href: '#hata' }, simge('hata'), h('div', {}, h('b', {}, `Son 7 günde ${X.toplam} çökme`), h('span', {}, X.T[0] ? X.toplam ? (ORNEK ? `En sık: ${X.T[0].ad.toLocaleLowerCase('tr')}. ` : '') + `Oynayan ${S(X.oynayan)} kişiden ${X.kisi} kişinin başına geldi.` : `Oyunun sürdüğü ${S(X.surdu)} küçük hata oldu.` : 'Çökme yok.')), h('i', { class: 'ok' }, '›'))))),
+      reklamSayfasi(),
       indirmeler(),
       sayiKart('Kişi başı oynama süresi', a.sure, d.sure, w.sure, SN, 1, null, DK), sayiKart('Satış geliri', a.satis, d.satis, w.satis, TL, 1), sayiKart('Reklam geliri', a.reklam, d.reklam, w.reklam, TL, 1), sayiKart('Çökme', a.cokme, d.cokme, w.cokme, say, -1),
       grafikKart('k6', 'Her gün kaç kişi oynadı', 'Son 14 gün. Bugün daha bitmedi.', [{ ad: 'Geri gelen', renk: GERI }, { ad: 'Yeni oyuncu', renk: YENI }],
@@ -145,6 +146,20 @@ function acilislar() {
     tablo([{ ad: 'Ayrı sayılanlar' }, { ad: 'Level geçti', sag: 1 }, { ad: '“Yes” dedi', sag: 1 }], L.map(q => [MAGAZA[q.sistem].ad, h('span', {}, 'en az ' + S(q.gecen)), S(q.izin)])),
     h('p', { class: 'alt', stil: { marginTop: '14px' } }, '“Yes” dedi: nasıl oynadığını bize göndermeyi kabul etti. Bu iki sayı başka yerden gelir; hangi telefon olduğu bilinmediği için yukarıdakinden çıkarılmaz.'),
     h('p', { class: eski ? 'hata' : 'alt', stil: { marginTop: '10px' } }, `Son okuma: ${neZaman(D.okundu)}.` + (D.sorun ? ` Son deneme olmadı: ${SORUN[D.sorun] || D.sorun}.` : eski ? ' Saatlerdir yenilenmedi, sayı eski olabilir.' : '') + ' Yeni açılış 1-2 saat geç görünebilir. Gün 03.00’te başlar. Silip yeniden kuran iki kez sayılır.'));
+}
+
+// Reklam sayfası (/toekart/play/): sayfa kendisi sayar, panel_sayfa() okur. iPhone/Android süzgecine bağlı değil
+const DILAD = { en: 'İngilizce', tr: 'Türkçe', de: 'Almanca', es: 'İspanyolca', fr: 'Fransızca', it: 'İtalyanca', pt: 'Portekizce', id: 'Endonezce', ja: 'Japonca', ko: 'Korece' }, TELTUR = { android: 'Android', iphone: 'iPhone', diger: 'Bilgisayar ve diğer' };
+function reklamSayfasi() {
+  const D = H.sayfa?.(); if (!D) return null;
+  const ad = 'Reklam sayfası', oran = q => q.giris ? YZ(Math.min(1, q.google / q.giris)) : '–', adres = h('a', { href: 'https://www.moodzyapp.com/toekart/play/', target: '_blank', rel: 'noopener' }, 'moodzyapp.com/toekart/play');
+  if (!D.basladi) return kart('k12', ad, null, h('p', { class: 'bos' }, 'Sayaç kuruldu, daha giren olmadı. Birisi ', adres, ' sayfasını açınca burada görünür.'));
+  const kucuk = (baslik, L, isim) => h('div', {}, tablo([{ ad: baslik }, { ad: 'Giriş', sag: 1 }, { ad: 'Google Play’e basan', sag: 1 }], L.slice(0, 10).map(q => [isim(q), S(q.giris), S(q.google)])));
+  return h('section', { class: 'kart k12' }, h('header', {}, h('div', {}, h('h2', {}, ad), h('p', {}, 'Instagram reklamından açılan sayfa: ', adres))),
+    h('div', { class: 'rs' }, [['Bugün giriş', S(D.bugun.giris), 'dün ' + S(D.dun.giris)], ['Bugün Google Play’e basan', S(D.bugun.google), 'dün ' + S(D.dun.google)], ['Toplam giriş', S(D.toplam.giris), `${gunA(gunT(D.basladi))} gününden beri`], ['Toplam basan', S(D.toplam.google), D.toplam.giris ? `girenlerin ${oran(D.toplam)} kadarı` : '']].map(([a, n, k]) => h('div', {}, h('span', {}, a), h('b', {}, n), h('small', {}, k)))),
+    tablo([{ ad: 'Hangi reklamdan' }, { ad: 'Bugün', sag: 1 }, { ad: 'Giriş', sag: 1 }, { ad: 'Basan', sag: 1 }, { ad: 'Oran', sag: 1 }], D.reklam.slice(0, 15).map(q => [q.reklam === 'yok' ? 'Etiketsiz bağlantı' : q.reklam === 'diger' ? 'Diğer' : h('span', {}, q.reklam, q.kaynak !== 'yok' && h('small', {}, q.kaynak)), S(q.bugun), S(q.giris), S(q.google), oran(q)])),
+    h('div', { class: 'rsiki' }, kucuk('Hangi dilde', D.dil, q => DILAD[q.dil] || q.dil), kucuk('Hangi telefon', D.tel, q => TELTUR[q.tel] || q.tel)),
+    h('p', { class: 'alt', stil: { marginTop: '14px' } }, `Sayı kişi değil, açılış sayısıdır: aynı kişi yarın yeniden açarsa bir daha sayılır. Basan herkes oyunu kurmuş sayılmaz; kuranı Google Play gösterir.` + (D.toplam.instagram ? ` iPhone’dan ${S(D.toplam.instagram)} kez @toekart bağlantısına basıldı.` : '')));
 }
 
 // İndirip kayıt olmayan. İndireni yalnız mağaza bilir (oyun izin almadan haber yollamaz): kullanıcı toplamı elle yazar, sunucu aynı güne kadar kayıt olanı sayar, fark burada çıkar.

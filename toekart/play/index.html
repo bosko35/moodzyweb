@@ -69,7 +69,6 @@ footer a{padding:12px 11px}
 @media(min-width:760px){.ilk{--al:94px}.al{flex-direction:row;justify-content:center;gap:16px;padding:16px}.gp,.as{width:340px}.as{min-height:62px}.ada{width:270px}.ada.a{left:6%}.ada.b{right:6%}h1 span{display:inline;width:auto}h1{font-size:52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script data-goatcounter="https://toekart.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </head>
 <body>
 <main>
@@ -120,8 +119,12 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent))K.classList.add('ios');
 const temiz=(k,v)=>(Q.get(k)||v).replace(/[^A-Za-z0-9_.-]/g,'').slice(0,60)||v;
 const ref=new URLSearchParams({utm_source:temiz('utm_source','instagram'),utm_medium:temiz('utm_medium','landing'),utm_campaign:temiz('utm_campaign','play-page')});
 const gp=document.getElementById('gp');gp.href+='&referrer='+encodeURIComponent(ref);
-const say=(e,ad)=>e.addEventListener('click',()=>{try{goatcounter.count({path:ad,title:ad,event:true})}catch{}});
-say(gp,'play-page-google-play');say(document.getElementById('takip'),'play-page-instagram');
+// sayaç: yalnız "şu reklamdan, şu dilde bir açılış ya da basış". Çerez, kimlik, kayıt yok. Anahtar herkese açık olan. ?say=0 bizim denemelerimiz için
+const SAY={url:'https://ehfpozjmkxxybztlcpfz.supabase.co/rest/v1/rpc/sayfa_say',anahtar:'sb_publishable_E2mPZqYbZBiAyCWL-tWQKw_LP5--tso'};
+const say=olay=>{if(Q.get('say')==='0'||navigator.webdriver||!SAY.url)return;if(location.hostname!=='www.moodzyapp.com'&&location.hostname!=='moodzyapp.com'&&!window.SAY_DENEME)return;
+fetch(window.SAY_DENEME||SAY.url,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{apikey:SAY.anahtar,'content-type':'application/json'},body:JSON.stringify({p_olay:olay,p_kaynak:temiz('utm_source','yok'),p_reklam:temiz('utm_campaign','yok'),p_dil:L,p_tel:/Android/.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)?'iphone':'diger'})}).catch(()=>{})};
+if(performance.getEntriesByType?.('navigation')[0]?.type!=='reload')say('giris');   // yenileyen ikinci kez sayılmaz
+gp.addEventListener('click',()=>say('google'));document.getElementById('takip').addEventListener('click',()=>say('instagram'));
 const v=document.querySelector('video');v.muted=true;const oynat=()=>v.play?.().catch(()=>{});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause()}else{oynat();addEventListener('touchstart',oynat,{once:true,passive:true})}
 }</script>
