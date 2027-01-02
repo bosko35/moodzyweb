@@ -157,7 +157,7 @@ function hangiReklam() {
   const ad = 'Hangi reklamdan geldi', kim = 'Android, yalnız oyun bilgisini göndermeye “Yes” diyenler.';
   if (!D.kisi) return kart('k12', ad, kim, h('p', { class: 'bos' }, 'Sayaç kuruldu, daha kimse sayılmadı. 1.4 sürümünü indirip “Yes” diyen ilk oyuncuyla başlar.'));
   return kart('k12', ad, kim, tablo([{ ad: 'Nereden' }, { ad: 'Bugün', sag: 1 }, { ad: 'Toplam', sag: 1 }, { ad: 'Level geçen', sag: 1, gizle: 1 }, { ad: 'Yine gelen', sag: 1, gizle: 1 }, { ad: 'En ileri level', sag: 1 }], D.satir.map(q => [geldiYaz(q.kaynak), q.bugun ? h('b', {}, '+' + S(q.bugun)) : '–', h('b', {}, S(q.kisi)), S(q.gecen), S(q.donen), q.en ? S(q.en) : '–'])),
-    h('p', { class: 'alt', stil: { marginTop: '14px' } }, `${gunA(gunT(D.basladi))} gününden beri ${S(D.kisi)} kişi. Gerçek sayı daha çoktur: “No” diyen ve 1.4’ten önce kuran burada yoktur. Meta, kurulum reklamlarında reklamın adını gizler; onlar tek satırda “Meta reklamı” diye toplanır.`));
+    h('p', { class: 'alt', stil: { marginTop: '14px' } }, `${gunA(gunT(D.basladi))} gününden beri ${S(D.kisi)} kişi. Gerçek sayı daha çoktur: “No” diyen ve 1.4’ten önce kuran burada yoktur. Meta, kurulum reklamlarında reklamın adını gizler; onlar tek satırda “Meta reklamı” diye toplanır. Kimin nereden geldiği 30 gün sonra silinir, sayısı kalır; o kişinin sonraki levelları burada artmaz.`));
 }
 
 // Reklam sayfası (/toekart/play/): sayfa kendisi sayar, panel_sayfa() okur. iPhone/Android süzgecine bağlı değil
