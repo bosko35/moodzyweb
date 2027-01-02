@@ -112,6 +112,7 @@ function bugun() {
         h('li', {}, h('a', { href: '#sira' }, simge('sira'), h('div', {}, h('b', {}, sikayet.length ? `${sikayet.length} ad senin kararını bekliyor` : 'Bekleyen şikâyet yok'), h('span', {}, 'Sıralamada şikâyet edilen adlar.')), h('i', { class: 'ok' }, '›'))),
         h('li', {}, h('a', { href: '#oyuncu' }, simge('oyuncu'), h('div', {}, h('b', {}, E.yeni >= 10 ? `Dün başlayanların ${YZ(E.donen / E.yeni)} kadarı bugün döndü` : E.yeni ? `Dün başlayan ${E.yeni} kişiden ${E.donen} kişi bugün döndü` : 'Dün yeni oyuncu yoktu'), h('span', {}, E.yeni ? `Dün ${E.yeni} kişi ilk kez oynadı, bu saate kadar ${E.donen} kişi geri geldi.` : 'Dün ilk kez oynayan olunca, bugün kaçının döndüğü burada yazar.')), h('i', { class: 'ok' }, '›'))),
         h('li', {}, h('a', { href: '#hata' }, simge('hata'), h('div', {}, h('b', {}, `Son 7 günde ${X.toplam} çökme`), h('span', {}, X.T[0] ? X.toplam ? (ORNEK ? `En sık: ${X.T[0].ad.toLocaleLowerCase('tr')}. ` : '') + `Oynayan ${S(X.oynayan)} kişiden ${X.kisi} kişinin başına geldi.` : `Oyunun sürdüğü ${S(X.surdu)} küçük hata oldu.` : 'Çökme yok.')), h('i', { class: 'ok' }, '›'))))),
+      hangiReklam(),
       reklamSayfasi(),
       indirmeler(),
       sayiKart('Kişi başı oynama süresi', a.sure, d.sure, w.sure, SN, 1, null, DK), sayiKart('Satış geliri', a.satis, d.satis, w.satis, TL, 1), sayiKart('Reklam geliri', a.reklam, d.reklam, w.reklam, TL, 1), sayiKart('Çökme', a.cokme, d.cokme, w.cokme, say, -1),
@@ -146,6 +147,17 @@ function acilislar() {
     tablo([{ ad: 'Ayrı sayılanlar' }, { ad: 'Level geçti', sag: 1 }, { ad: '“Yes” dedi', sag: 1 }], L.map(q => [MAGAZA[q.sistem].ad, h('span', {}, 'en az ' + S(q.gecen)), S(q.izin)])),
     h('p', { class: 'alt', stil: { marginTop: '14px' } }, '“Yes” dedi: nasıl oynadığını bize göndermeyi kabul etti. Bu iki sayı başka yerden gelir; hangi telefon olduğu bilinmediği için yukarıdakinden çıkarılmaz.'),
     h('p', { class: eski ? 'hata' : 'alt', stil: { marginTop: '10px' } }, `Son okuma: ${neZaman(D.okundu)}.` + (D.sorun ? ` Son deneme olmadı: ${SORUN[D.sorun] || D.sorun}.` : eski ? ' Saatlerdir yenilenmedi, sayı eski olabilir.' : '') + ' Yeni açılış 1-2 saat geç görünebilir. Gün 03.00’te başlar. Silip yeniden kuran iki kez sayılır.'));
+}
+
+// Oyuncu hangi reklamdan geldi: uygulama Google Play'den öğrenir, yalnız "YES" diyenden bir kez yollar; panel_kaynak() okur. Yalnız Android
+const GELDI = { meta: ['Meta reklamı', 'Facebook, Instagram'], play: ['Reklamsız', 'Google Play’de buldu'], yok: ['Bilinmiyor', ''] };
+const geldiYaz = k => { const i = k.indexOf(':'), [a, b] = GELDI[k] || (i > 0 ? [k.slice(i + 1), k.slice(0, i) === 'meta' ? 'Meta reklamı' : k.slice(0, i)] : [k, '']); return h('span', {}, a, b && h('small', {}, b)); };
+function hangiReklam() {
+  const D = H.geldi?.(); if (!D || H.sis === 'ios') return null;
+  const ad = 'Hangi reklamdan geldi', kim = 'Android, yalnız oyun bilgisini göndermeye “Yes” diyenler.';
+  if (!D.kisi) return kart('k12', ad, kim, h('p', { class: 'bos' }, 'Sayaç kuruldu, daha kimse sayılmadı. 1.4 sürümünü indirip “Yes” diyen ilk oyuncuyla başlar.'));
+  return kart('k12', ad, kim, tablo([{ ad: 'Nereden' }, { ad: 'Bugün', sag: 1 }, { ad: 'Toplam', sag: 1 }, { ad: 'Level geçen', sag: 1, gizle: 1 }, { ad: 'Yine gelen', sag: 1, gizle: 1 }, { ad: 'En ileri level', sag: 1 }], D.satir.map(q => [geldiYaz(q.kaynak), q.bugun ? h('b', {}, '+' + S(q.bugun)) : '–', h('b', {}, S(q.kisi)), S(q.gecen), S(q.donen), q.en ? S(q.en) : '–'])),
+    h('p', { class: 'alt', stil: { marginTop: '14px' } }, `${gunA(gunT(D.basladi))} gününden beri ${S(D.kisi)} kişi. Gerçek sayı daha çoktur: “No” diyen ve 1.4’ten önce kuran burada yoktur. Meta, kurulum reklamlarında reklamın adını gizler; onlar tek satırda “Meta reklamı” diye toplanır.`));
 }
 
 // Reklam sayfası (/toekart/play/): sayfa kendisi sayar, panel_sayfa() okur. iPhone/Android süzgecine bağlı değil
